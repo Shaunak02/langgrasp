@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.14.0"
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: "3.12"
+      - run: uv sync --locked
+      - run: uv run pre-commit run --all-files --show-diff-on-failure
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: "3.12"
+      # Windows runners have no usable OpenGL driver, so rendering is only required on Linux.
+      - name: Set up headless rendering
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libgl1-mesa-dri
+          echo "MUJOCO_GL=egl" >> "$GITHUB_ENV"
+          echo "LANGGRASP_REQUIRE_GL=1" >> "$GITHUB_ENV"
+      - run: uv sync --locked
+      - run: uv run pytest
+      - run: uv run langgrasp --version
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          tags: langgrasp:ci
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - run: docker run --rm langgrasp:ci --version
+      - name: Render in the image
+        run: |
+          docker run --rm --entrypoint sh -v "$PWD/tests:/app/tests:ro" \
+            -e LANGGRASP_REQUIRE_GL=1 langgrasp:ci \
+            -c "uv sync --locked && uv run pytest -p no:cacheprovider"

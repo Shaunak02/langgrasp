@@ -1,0 +1,16 @@
+__pycache__/
+*.egg-info/
+.venv/
+build/
+dist/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.vscode/
+
+# Downloaded models and meshes, generated output
+/assets/*
+!/assets/*.py
+!/assets/README.md
+/outputs/
+MUJOCO_LOG.TXT
