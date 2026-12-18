@@ -17,15 +17,17 @@ dependencies = [
   "mink>=1.4",
   "mujoco>=4.2",
   "numpy>=2.5",
+  "pillow>=13.0",
   "pydantic>=2.14",
   "pyyaml>=6.0",
+  "scipy>=1.17",
   "typer>=0.29",
 ]
 
 [project.optional-dependencies]
 geometry = ["open3d>=0.20", "opencv-python-headless>=5.1"]
-perception = ["pillow>=13.0", "torch>=2.16", "torchvision>=0.29", "transformers>=5.27"]
-viz = ["imageio[ffmpeg]>=2.38", "rerun-sdk>=0.47"]
+perception = ["torch>=2.16", "torchvision>=0.29", "transformers>=5.27"]
+viz = ["imageio-ffmpeg>=0.6", "rerun-sdk>=0.47"]
 
 [project.scripts]
 langgrasp = "langgrasp.cli:app"
@@ -61,6 +63,7 @@ torchvision = { index = "pytorch-cpu" }
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = ["-ra", "--strict-markers"]
+markers = ["needs_assets: needs the models from assets/download.py"]
 
 [tool.ruff]
 line-length = 100
@@ -72,8 +75,8 @@ select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["src", "tests"]
+files = ["src", "tests", "assets"]
 
 [[tool.mypy.overrides]]
-module = ["mujoco.*"]
+module = ["mujoco.*", "imageio_ffmpeg.*", "scipy.*"]
 ignore_missing_imports = true

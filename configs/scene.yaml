@@ -1,0 +1,15 @@
+# Robot base frame = world frame: x forward, y left, z up, table surface at z = 0. SI units.
+objects_file: objects.yaml
+min_objects: 3
+max_objects: 8
+workspace_x: [0.38, 0.68]
+workspace_y: [-0.30, 0.30]
+min_gap: 0.04          # smallest horizontal distance between two objects when placed
+settle_time: 1.5
+
+camera:
+  position: [1.15, 0.0, 0.75]   # in front of the robot, looking back at the workspace
+  look_at: [0.54, 0.0, 0.03]
+  fovy_deg: 38.0
+  width: 640
+  height: 480

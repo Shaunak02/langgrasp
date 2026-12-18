@@ -1,10 +1,9 @@
 """Checks that the simulator works on this machine: physics, RGB, depth and segmentation."""
 
-import os
-
 import mujoco
 import numpy as np
 import pytest
+from gl import require_gl
 
 BOX_HALF_SIZE = 0.05
 CAMERA_HEIGHT = 1.0
@@ -41,15 +40,8 @@ def test_box_comes_to_rest_on_floor(settled: tuple[mujoco.MjModel, mujoco.MjData
 
 def test_render_rgb_depth_segmentation(settled: tuple[mujoco.MjModel, mujoco.MjData]) -> None:
     model, data = settled
-    try:
-        renderer = mujoco.Renderer(model, height=120, width=160)
-    except Exception as error:
-        # Set in CI where a GL backend is installed, so a broken setup cannot pass as a skip.
-        if os.environ.get("LANGGRASP_REQUIRE_GL") == "1":
-            raise
-        pytest.skip(f"no usable OpenGL context: {error}")
-
-    with renderer:
+    require_gl()
+    with mujoco.Renderer(model, height=120, width=160) as renderer:
         renderer.update_scene(data, camera="top")
         red, green, _ = renderer.render()[60, 80]
         assert red > 2 * int(green)

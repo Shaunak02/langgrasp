@@ -530,25 +530,6 @@ wheels = [
 ]
 
 [[package]]
-name = "imageio"
-version = "2.38.2"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "numpy", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or sys_platform == 'win32'" },
-    { name = "pillow", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or sys_platform == 'win32'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/f1/be/027f866037034c8ccc1791a3df6d630d2e454233f7ba09fbff76ce5aed81/imageio-2.38.2.tar.gz", hash = "sha256:62e338ea5c19a5547521b3b590a8a9ed1177e5d6c3fd1df076029053eacc73ca", size = 404125, upload-time = "2026-11-16T08:43:45.488Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/30/34/7fb055831d4dd5aa9994cc296b61e341f4cd5221c8119b15b0617c721c61/imageio-2.38.2-py3-none-any.whl", hash = "sha256:d71174e7af8369a4f73525c5b1c0d2621eb2827ed3cfd7327560be02ac1b4084", size = 328689, upload-time = "2026-11-16T08:43:43.569Z" },
-]
-
-[package.optional-dependencies]
-ffmpeg = [
-    { name = "imageio-ffmpeg", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or sys_platform == 'win32'" },
-    { name = "psutil", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or sys_platform == 'win32'" },
-]
-
-[[package]]
 name = "imageio-ffmpeg"
 version = "0.8.2"
 source = { registry = "https://pypi.org/simple" }
@@ -788,8 +769,10 @@ dependencies = [
     { name = "mink", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or sys_platform == 'win32'" },
     { name = "mujoco", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or sys_platform == 'win32'" },
     { name = "numpy", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or sys_platform == 'win32'" },
+    { name = "pillow", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or sys_platform == 'win32'" },
     { name = "pydantic", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or sys_platform == 'win32'" },
     { name = "pyyaml", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or sys_platform == 'win32'" },
+    { name = "scipy", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or sys_platform == 'win32'" },
     { name = "typer", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or sys_platform == 'win32'" },
 ]
 
@@ -799,13 +782,12 @@ geometry = [
     { name = "opencv-python-headless", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or sys_platform == 'win32'" },
 ]
 perception = [
-    { name = "pillow", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or sys_platform == 'win32'" },
     { name = "torch", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or sys_platform == 'win32'" },
     { name = "torchvision", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or sys_platform == 'win32'" },
     { name = "transformers", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or sys_platform == 'win32'" },
 ]
 viz = [
-    { name = "imageio", extra = ["ffmpeg"], marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or sys_platform == 'win32'" },
+    { name = "imageio-ffmpeg", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or sys_platform == 'win32'" },
     { name = "rerun-sdk", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or sys_platform == 'win32'" },
 ]
 
@@ -821,16 +803,17 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "daqp", specifier = ">=0.12" },
-    { name = "imageio", extras = ["ffmpeg"], marker = "extra == 'viz'", specifier = ">=2.38" },
+    { name = "imageio-ffmpeg", marker = "extra == 'viz'", specifier = ">=0.6" },
     { name = "mink", specifier = ">=1.4" },
     { name = "mujoco", specifier = ">=4.2" },
     { name = "numpy", specifier = ">=2.5" },
     { name = "open3d", marker = "extra == 'geometry'", specifier = ">=0.20" },
     { name = "opencv-python-headless", marker = "extra == 'geometry'", specifier = ">=5.1" },
-    { name = "pillow", marker = "extra == 'perception'", specifier = ">=13.0" },
+    { name = "pillow", specifier = ">=13.0" },
     { name = "pydantic", specifier = ">=2.14" },
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "rerun-sdk", marker = "extra == 'viz'", specifier = ">=0.47" },
+    { name = "scipy", specifier = ">=1.17" },
     { name = "torch", marker = "extra == 'perception'", specifier = ">=2.16", index = "https://download.pytorch.org/whl/cpu" },
     { name = "torchvision", marker = "extra == 'perception'", specifier = ">=0.29", index = "https://download.pytorch.org/whl/cpu" },
     { name = "transformers", marker = "extra == 'perception'", specifier = ">=5.27" },

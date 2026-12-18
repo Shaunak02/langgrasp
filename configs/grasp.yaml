@@ -1,0 +1,9 @@
+# Heights are fingertip heights above the table, in metres.
+finger_depths: [0.040, 0.030, 0.020]  # fingertips below the top of the object, all are tried
+table_clearance: 0.0      # flat objects slip out if the fingers stay higher
+max_width: 0.076          # the gripper opens to 0.080
+yaw_steps: 36             # candidate gripper angles over 180 degrees
+pregrasp_height: 0.40     # start of the straight descent; the hand dips on its way there
+lift_height: 0.20
+success_height: 0.10      # the object must rise at least this much ...
+hold_time: 1.0            # ... and stay there this long

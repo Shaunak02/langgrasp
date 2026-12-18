@@ -1,0 +1,19 @@
+# Objects that can appear in a scene. Meshes: Google Scanned Objects (see assets/README.md).
+# scale: many scans are wider than the 80 mm gripper opening and are shrunk to fit.
+# mass: rough real-world value in kg; the source files assume solid objects.
+# A scene contains at most one object per category, so a category name is unambiguous.
+- {name: yellow_mug, category: mug, model: Room_Essentials_Mug_White_Yellow, scale: 0.65, mass: 0.20}
+- {name: green_mug, category: mug, model: Cole_Hardware_Mug_Classic_Blue, scale: 0.55, mass: 0.20}
+- {name: bowl, category: bowl, model: Cole_Hardware_Bowl_Scirocco_YellowBlue, scale: 0.60, mass: 0.15}
+- {name: hammer, category: hammer, model: Cole_Hardware_Hammer_Black, scale: 0.85, mass: 0.35}
+- {name: screwdriver, category: screwdriver, model: Craftsman_Grip_Screwdriver_Phillips_Cushion, scale: 1.0, mass: 0.12}
+- {name: scissors, category: scissors, model: Diamond_Visions_Scissors_Red, scale: 1.0, mass: 0.08}
+- {name: flashlight, category: flashlight, model: HeavyDuty_Flashlight, scale: 0.75, mass: 0.25}
+- {name: can_opener, category: can opener, model: OXO_Soft_Works_Can_Opener_SnapLock, scale: 0.90, mass: 0.20}
+- {name: coffee_jar, category: coffee jar, model: Nescafe_Tasters_Choice_Instant_Coffee_Decaf_House_Blend_Light_7_oz, scale: 0.75, mass: 0.25}
+- {name: pill_bottle, category: pill bottle, model: JarroDophilusFOS_Value_Size, scale: 1.0, mass: 0.15}
+- {name: tape, category: roll of tape, model: Shurtape_Gaffers_Tape_Silver_2_x_60_yd, scale: 0.45, mass: 0.10}
+- {name: toy_truck, category: toy truck, model: FIRE_TRUCK, scale: 0.90, mass: 0.20}
+- {name: toy_rhino, category: toy rhino, model: Schleich_African_Black_Rhino, scale: 1.0, mass: 0.15}
+- {name: toy_lion, category: toy lion, model: Schleich_Lion_Action_Figure, scale: 1.0, mass: 0.10}
+- {name: toy_dinosaur, category: toy dinosaur, model: Dino_5, scale: 0.75, mass: 0.15}
