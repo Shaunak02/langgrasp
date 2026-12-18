@@ -18,8 +18,11 @@ RUN uv sync --locked --no-dev --no-install-project
 
 COPY README.md LICENSE ./
 COPY src ./src
+COPY configs ./configs
+COPY assets/download.py ./assets/
 RUN uv sync --locked --no-dev
 
+# The models are not part of the image: mount a folder or run assets/download.py in the container.
 ENV PATH="/app/.venv/bin:$PATH"
 ENTRYPOINT ["langgrasp"]
 CMD ["--help"]

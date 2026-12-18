@@ -47,8 +47,19 @@ jobs:
           sudo apt-get install -y --no-install-recommends libegl1 libgl1 libgl1-mesa-dri
           echo "MUJOCO_GL=egl" >> "$GITHUB_ENV"
           echo "LANGGRASP_REQUIRE_GL=1" >> "$GITHUB_ENV"
+      - name: Cache robot and object models
+        uses: actions/cache@v6
+        with:
+          path: |
+            assets/panda
+            assets/objects
+          key: models-${{ hashFiles('assets/download.py') }}
+          enableCrossOsArchive: true
+      - run: python assets/download.py
       - run: uv sync --locked
       - run: uv run pytest
+        env:
+          LANGGRASP_REQUIRE_ASSETS: "1"
       - run: uv run langgrasp --version
 
   docker:

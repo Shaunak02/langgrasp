@@ -1,5 +1,7 @@
 *
 !src/
+!configs/
+!assets/download.py
 !pyproject.toml
 !uv.lock
 !README.md
