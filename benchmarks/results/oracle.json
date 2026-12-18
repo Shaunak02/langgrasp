@@ -1,0 +1,4433 @@
+{
+ "mujoco": "4.2.0",
+ "seeds": [
+  0,
+  99
+ ],
+ "scene_config": {
+  "objects": [
+   {
+    "name": "yellow_mug",
+    "category": "mug",
+    "model": "Room_Essentials_Mug_White_Yellow",
+    "scale": 0.65,
+    "mass": 0.2
+   },
+   {
+    "name": "green_mug",
+    "category": "mug",
+    "model": "Cole_Hardware_Mug_Classic_Blue",
+    "scale": 0.55,
+    "mass": 0.2
+   },
+   {
+    "name": "bowl",
+    "category": "bowl",
+    "model": "Cole_Hardware_Bowl_Scirocco_YellowBlue",
+    "scale": 0.6,
+    "mass": 0.15
+   },
+   {
+    "name": "hammer",
+    "category": "hammer",
+    "model": "Cole_Hardware_Hammer_Black",
+    "scale": 0.85,
+    "mass": 0.35
+   },
+   {
+    "name": "screwdriver",
+    "category": "screwdriver",
+    "model": "Craftsman_Grip_Screwdriver_Phillips_Cushion",
+    "scale": 1.0,
+    "mass": 0.12
+   },
+   {
+    "name": "scissors",
+    "category": "scissors",
+    "model": "Diamond_Visions_Scissors_Red",
+    "scale": 1.0,
+    "mass": 0.08
+   },
+   {
+    "name": "flashlight",
+    "category": "flashlight",
+    "model": "HeavyDuty_Flashlight",
+    "scale": 0.75,
+    "mass": 0.25
+   },
+   {
+    "name": "can_opener",
+    "category": "can opener",
+    "model": "OXO_Soft_Works_Can_Opener_SnapLock",
+    "scale": 0.9,
+    "mass": 0.2
+   },
+   {
+    "name": "coffee_jar",
+    "category": "coffee jar",
+    "model": "Nescafe_Tasters_Choice_Instant_Coffee_Decaf_House_Blend_Light_7_oz",
+    "scale": 0.75,
+    "mass": 0.25
+   },
+   {
+    "name": "pill_bottle",
+    "category": "pill bottle",
+    "model": "JarroDophilusFOS_Value_Size",
+    "scale": 1.0,
+    "mass": 0.15
+   },
+   {
+    "name": "tape",
+    "category": "roll of tape",
+    "model": "Shurtape_Gaffers_Tape_Silver_2_x_60_yd",
+    "scale": 0.45,
+    "mass": 0.1
+   },
+   {
+    "name": "toy_truck",
+    "category": "toy truck",
+    "model": "FIRE_TRUCK",
+    "scale": 0.9,
+    "mass": 0.2
+   },
+   {
+    "name": "toy_rhino",
+    "category": "toy rhino",
+    "model": "Schleich_African_Black_Rhino",
+    "scale": 1.0,
+    "mass": 0.15
+   },
+   {
+    "name": "toy_lion",
+    "category": "toy lion",
+    "model": "Schleich_Lion_Action_Figure",
+    "scale": 1.0,
+    "mass": 0.1
+   },
+   {
+    "name": "toy_dinosaur",
+    "category": "toy dinosaur",
+    "model": "Dino_5",
+    "scale": 0.75,
+    "mass": 0.15
+   }
+  ],
+  "min_objects": 3,
+  "max_objects": 8,
+  "workspace_x": [
+   0.38,
+   0.68
+  ],
+  "workspace_y": [
+   -0.3,
+   0.3
+  ],
+  "min_gap": 0.04,
+  "settle_time": 1.5,
+  "camera": {
+   "position": [
+    1.15,
+    0.0,
+    0.75
+   ],
+   "look_at": [
+    0.54,
+    0.0,
+    0.03
+   ],
+   "fovy_deg": 38.0,
+   "width": 640,
+   "height": 480
+  }
+ },
+ "grasp_config": {
+  "finger_depths": [
+   0.04,
+   0.03,
+   0.02
+  ],
+  "table_clearance": 0.0,
+  "max_width": 0.076,
+  "yaw_steps": 36,
+  "pregrasp_height": 0.4,
+  "lift_height": 0.2,
+  "success_height": 0.1,
+  "hold_time": 1.0
+ },
+ "overall": {
+  "episodes": 582,
+  "successes": 577,
+  "success_rate": 0.9914,
+  "ci95": [
+   0.98,
+   0.9963
+  ],
+  "outcomes": {
+   "success": 577,
+   "unreachable": 3,
+   "not_lifted": 1,
+   "no_grasp": 1
+  }
+ },
+ "by_object": {
+  "bowl": {
+   "episodes": 40,
+   "successes": 40,
+   "success_rate": 1.0,
+   "ci95": [
+    0.9124,
+    1.0
+   ],
+   "outcomes": {
+    "success": 40
+   }
+  },
+  "can_opener": {
+   "episodes": 34,
+   "successes": 34,
+   "success_rate": 1.0,
+   "ci95": [
+    0.8985,
+    1.0
+   ],
+   "outcomes": {
+    "success": 34
+   }
+  },
+  "coffee_jar": {
+   "episodes": 41,
+   "successes": 41,
+   "success_rate": 1.0,
+   "ci95": [
+    0.9143,
+    1.0
+   ],
+   "outcomes": {
+    "success": 41
+   }
+  },
+  "flashlight": {
+   "episodes": 40,
+   "successes": 40,
+   "success_rate": 1.0,
+   "ci95": [
+    0.9124,
+    1.0
+   ],
+   "outcomes": {
+    "success": 40
+   }
+  },
+  "green_mug": {
+   "episodes": 16,
+   "successes": 16,
+   "success_rate": 1.0,
+   "ci95": [
+    0.8064,
+    1.0
+   ],
+   "outcomes": {
+    "success": 16
+   }
+  },
+  "hammer": {
+   "episodes": 47,
+   "successes": 44,
+   "success_rate": 0.9362,
+   "ci95": [
+    0.8284,
+    0.9781
+   ],
+   "outcomes": {
+    "success": 44,
+    "unreachable": 3
+   }
+  },
+  "pill_bottle": {
+   "episodes": 44,
+   "successes": 44,
+   "success_rate": 1.0,
+   "ci95": [
+    0.9197,
+    1.0
+   ],
+   "outcomes": {
+    "success": 44
+   }
+  },
+  "scissors": {
+   "episodes": 55,
+   "successes": 53,
+   "success_rate": 0.9636,
+   "ci95": [
+    0.8768,
+    0.99
+   ],
+   "outcomes": {
+    "success": 53,
+    "not_lifted": 1,
+    "no_grasp": 1
+   }
+  },
+  "screwdriver": {
+   "episodes": 40,
+   "successes": 40,
+   "success_rate": 1.0,
+   "ci95": [
+    0.9124,
+    1.0
+   ],
+   "outcomes": {
+    "success": 40
+   }
+  },
+  "tape": {
+   "episodes": 34,
+   "successes": 34,
+   "success_rate": 1.0,
+   "ci95": [
+    0.8985,
+    1.0
+   ],
+   "outcomes": {
+    "success": 34
+   }
+  },
+  "toy_dinosaur": {
+   "episodes": 42,
+   "successes": 42,
+   "success_rate": 1.0,
+   "ci95": [
+    0.9162,
+    1.0
+   ],
+   "outcomes": {
+    "success": 42
+   }
+  },
+  "toy_lion": {
+   "episodes": 40,
+   "successes": 40,
+   "success_rate": 1.0,
+   "ci95": [
+    0.9124,
+    1.0
+   ],
+   "outcomes": {
+    "success": 40
+   }
+  },
+  "toy_rhino": {
+   "episodes": 47,
+   "successes": 47,
+   "success_rate": 1.0,
+   "ci95": [
+    0.9244,
+    1.0
+   ],
+   "outcomes": {
+    "success": 47
+   }
+  },
+  "toy_truck": {
+   "episodes": 38,
+   "successes": 38,
+   "success_rate": 1.0,
+   "ci95": [
+    0.9082,
+    1.0
+   ],
+   "outcomes": {
+    "success": 38
+   }
+  },
+  "yellow_mug": {
+   "episodes": 24,
+   "successes": 24,
+   "success_rate": 1.0,
+   "ci95": [
+    0.862,
+    1.0
+   ],
+   "outcomes": {
+    "success": 24
+   }
+  }
+ },
+ "episodes": [
+  {
+   "seed": 0,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 0,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 0,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 0,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 0,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 0,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 0,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 0,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 1,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 1,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 1,
+   "object": "green_mug",
+   "category": "mug",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 1,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 1,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 2,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 2,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 2,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 2,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 2,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 2,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 2,
+   "object": "green_mug",
+   "category": "mug",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 2,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 3,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 3,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 3,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 3,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 3,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 3,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 3,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 4,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 4,
+   "object": "green_mug",
+   "category": "mug",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 4,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 4,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 4,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 4,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 4,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 5,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 5,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 5,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 5,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 5,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 5,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 5,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 6,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 6,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 6,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 6,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 6,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 7,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 7,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 7,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 7,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 8,
+   "outcome": "unreachable"
+  },
+  {
+   "seed": 7,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 7,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 7,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 7,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 8,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 8,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 8,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 8,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 8,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 8,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 8,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 9,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 9,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 9,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 9,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 9,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 10,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 10,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 10,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 10,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 10,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 10,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 10,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 11,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 11,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 11,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 12,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 12,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 12,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 12,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 12,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 12,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 13,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 13,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 13,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 13,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 13,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 13,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 13,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 13,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 14,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 14,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 14,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 15,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 15,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 15,
+   "object": "green_mug",
+   "category": "mug",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 15,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 15,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 15,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 15,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 15,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 16,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 16,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 16,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 6,
+   "outcome": "not_lifted"
+  },
+  {
+   "seed": 16,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 16,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 16,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 17,
+   "object": "green_mug",
+   "category": "mug",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 17,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 17,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 17,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 17,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 17,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 17,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 18,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 18,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 18,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 18,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 18,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 18,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 18,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 18,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 19,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 19,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 6,
+   "outcome": "unreachable"
+  },
+  {
+   "seed": 19,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 19,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 19,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 19,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 20,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 20,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 20,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 20,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 20,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 20,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 20,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 20,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 21,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 21,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 21,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 21,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 22,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 22,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 22,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 22,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 22,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 22,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 22,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 23,
+   "object": "green_mug",
+   "category": "mug",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 23,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 23,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 24,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 24,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 24,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 24,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 24,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 25,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 25,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 25,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 25,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 25,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 25,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 26,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 26,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 26,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 26,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 26,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 26,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 26,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 26,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 27,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 27,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 27,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 28,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 28,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 28,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 28,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 28,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 28,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 29,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 29,
+   "object": "green_mug",
+   "category": "mug",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 29,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 29,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 29,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 29,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 29,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 29,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 30,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 30,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 30,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 31,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 31,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 31,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 31,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 31,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 31,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 32,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 32,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 32,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 32,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 32,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 32,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 32,
+   "object": "green_mug",
+   "category": "mug",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 32,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 33,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 33,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 33,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 33,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 33,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 33,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 33,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 33,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 34,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 34,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 34,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 35,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 35,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 35,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 36,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 36,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 36,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 36,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 36,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 37,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 37,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 37,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 38,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 38,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 38,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 38,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 39,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 39,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 39,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 39,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 39,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 39,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 39,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 39,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 40,
+   "object": "green_mug",
+   "category": "mug",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 40,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 40,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 40,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 40,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 40,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 41,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 41,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 41,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 41,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 41,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 41,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 42,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 42,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 42,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 43,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 43,
+   "object": "green_mug",
+   "category": "mug",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 43,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 43,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 43,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 43,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 44,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 44,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 44,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 44,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 44,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 44,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 44,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 45,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 45,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 45,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 45,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 45,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 45,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 45,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 45,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 46,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 46,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 46,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 46,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 46,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 46,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 47,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 47,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 47,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 48,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 48,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 48,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 49,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 49,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 49,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 50,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 50,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 50,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 50,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 50,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 50,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 50,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 51,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 51,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 51,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 51,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 51,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 52,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 52,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 52,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 52,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 52,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 52,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 52,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 52,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 53,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 53,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 53,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 53,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 53,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 53,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 53,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 54,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 54,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 54,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 54,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 55,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 55,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 55,
+   "object": "green_mug",
+   "category": "mug",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 55,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 55,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 55,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 55,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 55,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 56,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 56,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 56,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 56,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 56,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 57,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 57,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 57,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 58,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 58,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 58,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 58,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 58,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 58,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 59,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 59,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 59,
+   "object": "green_mug",
+   "category": "mug",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 59,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 59,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 59,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 59,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 60,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 60,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 60,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 60,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 61,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 61,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 61,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 61,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 61,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 62,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 62,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 62,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 62,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 62,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 63,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 63,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 63,
+   "object": "green_mug",
+   "category": "mug",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 63,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 63,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 64,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 64,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 64,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 64,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 64,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 64,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 65,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 65,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 65,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 65,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 66,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 66,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 66,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 8,
+   "outcome": "no_grasp"
+  },
+  {
+   "seed": 66,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 66,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 66,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 66,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 66,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 67,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 67,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 67,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 67,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 67,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 67,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 67,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 68,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 68,
+   "object": "green_mug",
+   "category": "mug",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 68,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 68,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 68,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 69,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 69,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 69,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 70,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 70,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 70,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 70,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 70,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 70,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 71,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 71,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 71,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 71,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 71,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 71,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 71,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 71,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 72,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 72,
+   "object": "green_mug",
+   "category": "mug",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 72,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 72,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 72,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 72,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 72,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 72,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 73,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 73,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 73,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 73,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 73,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 73,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 73,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 74,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 74,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 74,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 74,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 4,
+   "outcome": "success"
+  },
+  {
+   "seed": 75,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 75,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 75,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 75,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 75,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 75,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 76,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 76,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 76,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 76,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 76,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 76,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 77,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 77,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 77,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 78,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 78,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 78,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 78,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 78,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 78,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 78,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 79,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 79,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 79,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 80,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 80,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 80,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 80,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 80,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 80,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 80,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 80,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 81,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 81,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 81,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 82,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 82,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 82,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 82,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 82,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 82,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 82,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 83,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 83,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 83,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 83,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 83,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 83,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 83,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 84,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 84,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 84,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 84,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 84,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 84,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 85,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 85,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 85,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 85,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 85,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 85,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 85,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 86,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 86,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 86,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 86,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 86,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 86,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 86,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 86,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 87,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 87,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 87,
+   "object": "green_mug",
+   "category": "mug",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 87,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 87,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 87,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 88,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 88,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 88,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 88,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 88,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 88,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 89,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 89,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 89,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 89,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 89,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 8,
+   "outcome": "unreachable"
+  },
+  {
+   "seed": 89,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 89,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 89,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 90,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 90,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 90,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 90,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 90,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 90,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 6,
+   "outcome": "success"
+  },
+  {
+   "seed": 91,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 91,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 91,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 91,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 91,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 91,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 91,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 92,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 92,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 92,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 92,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 92,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 93,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 93,
+   "object": "hammer",
+   "category": "hammer",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 93,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 93,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 93,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 93,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 93,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 93,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 94,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 94,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 94,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 95,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 95,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 95,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 95,
+   "object": "bowl",
+   "category": "bowl",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 95,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 96,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 96,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 96,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 96,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 96,
+   "object": "tape",
+   "category": "roll of tape",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 96,
+   "object": "coffee_jar",
+   "category": "coffee jar",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 96,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 7,
+   "outcome": "success"
+  },
+  {
+   "seed": 97,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 97,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 97,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 3,
+   "outcome": "success"
+  },
+  {
+   "seed": 98,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 98,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 98,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 98,
+   "object": "scissors",
+   "category": "scissors",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 98,
+   "object": "screwdriver",
+   "category": "screwdriver",
+   "objects_in_scene": 5,
+   "outcome": "success"
+  },
+  {
+   "seed": 99,
+   "object": "flashlight",
+   "category": "flashlight",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 99,
+   "object": "toy_truck",
+   "category": "toy truck",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 99,
+   "object": "toy_rhino",
+   "category": "toy rhino",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 99,
+   "object": "pill_bottle",
+   "category": "pill bottle",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 99,
+   "object": "toy_lion",
+   "category": "toy lion",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 99,
+   "object": "can_opener",
+   "category": "can opener",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 99,
+   "object": "yellow_mug",
+   "category": "mug",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  },
+  {
+   "seed": 99,
+   "object": "toy_dinosaur",
+   "category": "toy dinosaur",
+   "objects_in_scene": 8,
+   "outcome": "success"
+  }
+ ]
+}
