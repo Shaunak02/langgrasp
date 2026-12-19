@@ -1,5 +1,75 @@
 # Benchmarks
 
+All benchmarks use the same 100 scenes (seeds 0 to 99, 582 objects). Each one replaces less of the
+pipeline with ground truth than the one before:
+
+| Benchmark | Object choice and mask | 3D geometry | Success |
+| --- | --- | --- | --- |
+| [Oracle](#oracle-grasping-with-ground-truth-geometry) | true | true | 577/582 (99.1 %) |
+| [Geometry](#geometry-grasping-from-the-depth-image) | true | depth image | 567/582 (97.4 %) |
+| [Full pipeline](#full-pipeline-from-command-to-lifted-object), category | from text | depth image | 524/582 (90.0 %) |
+| Full pipeline, description | from text | depth image | 516/582 (88.7 %) |
+
+## Full pipeline: from command to lifted object
+
+Two commands per object, for example "pick up the mug" and "hand me the yellow mug, please". Nothing in
+the pipeline uses ground truth, it is only used to judge the result. Every failure is assigned to one
+stage by repeating the episode with ground truth for more and more stages:
+
+- **Not found:** the score of the detector was below the threshold.
+- **Wrong object:** the mask covers another object or the background. The grasp is not attempted.
+- **Mask:** fails with the predicted mask, succeeds with the true mask.
+- **Geometry:** fails with the true mask, succeeds with the true object surface.
+- **Grasp:** fails even with ground truth.
+
+| Object | Command | Success | Rate | 95 % interval | Not found | Wrong object | Mask | Geometry | Grasp |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| bowl | category | 40/40 | 100.0% | 91.2% to 100.0% | - | - | - | - | - |
+| bowl | description | 40/40 | 100.0% | 91.2% to 100.0% | - | - | - | - | - |
+| can_opener | category | 32/34 | 94.1% | 80.9% to 98.4% | - | - | - | 2 | - |
+| can_opener | description | 32/34 | 94.1% | 80.9% to 98.4% | - | - | - | 2 | - |
+| coffee_jar | category | 22/41 | 53.7% | 38.8% to 67.9% | 12 | 7 | - | - | - |
+| coffee_jar | description | 22/41 | 53.7% | 38.8% to 67.9% | 18 | 1 | - | - | - |
+| flashlight | category | 37/40 | 92.5% | 80.1% to 97.4% | - | 2 | 1 | - | - |
+| flashlight | description | 37/40 | 92.5% | 80.1% to 97.4% | - | - | 3 | - | - |
+| green_mug | category | 15/16 | 93.8% | 71.7% to 98.9% | - | - | 1 | - | - |
+| green_mug | description | 15/16 | 93.8% | 71.7% to 98.9% | - | - | 1 | - | - |
+| hammer | category | 46/47 | 97.9% | 88.9% to 99.6% | - | 1 | - | - | - |
+| hammer | description | 47/47 | 100.0% | 92.4% to 100.0% | - | - | - | - | - |
+| pill_bottle | category | 42/44 | 95.5% | 84.9% to 98.7% | - | - | 1 | 1 | - |
+| pill_bottle | description | 42/44 | 95.5% | 84.9% to 98.7% | - | - | 1 | 1 | - |
+| scissors | category | 40/55 | 72.7% | 59.8% to 82.7% | - | - | 12 | 3 | - |
+| scissors | description | 40/55 | 72.7% | 59.8% to 82.7% | - | - | 12 | 3 | - |
+| screwdriver | category | 36/40 | 90.0% | 77.0% to 96.0% | - | 2 | 2 | - | - |
+| screwdriver | description | 36/40 | 90.0% | 77.0% to 96.0% | - | 2 | 2 | - | - |
+| tape | category | 33/34 | 97.1% | 85.1% to 99.5% | - | - | - | 1 | - |
+| tape | description | 33/34 | 97.1% | 85.1% to 99.5% | - | - | - | 1 | - |
+| toy_dinosaur | category | 38/42 | 90.5% | 77.9% to 96.2% | - | 4 | - | - | - |
+| toy_dinosaur | description | 37/42 | 88.1% | 75.0% to 94.8% | - | 5 | - | - | - |
+| toy_lion | category | 40/40 | 100.0% | 91.2% to 100.0% | - | - | - | - | - |
+| toy_lion | description | 40/40 | 100.0% | 91.2% to 100.0% | - | - | - | - | - |
+| toy_rhino | category | 45/47 | 95.7% | 85.8% to 98.8% | - | 2 | - | - | - |
+| toy_rhino | description | 44/47 | 93.6% | 82.8% to 97.8% | - | 3 | - | - | - |
+| toy_truck | category | 34/38 | 89.5% | 75.9% to 95.8% | 4 | - | - | - | - |
+| toy_truck | description | 27/38 | 71.0% | 55.2% to 83.0% | 11 | - | - | - | - |
+| yellow_mug | category | 24/24 | 100.0% | 86.2% to 100.0% | - | - | - | - | - |
+| yellow_mug | description | 24/24 | 100.0% | 86.2% to 100.0% | - | - | - | - | - |
+| **all** | category | 524/582 | 90.0% | 87.3% to 92.2% | 16 | 18 | 17 | 7 | - |
+| **all** | description | 516/582 | 88.7% | 85.8% to 91.0% | 29 | 11 | 19 | 7 | - |
+
+What limits the pipeline:
+
+- **Choosing the object** causes 34 of 58 failures for category commands and 40 of 66 for descriptions.
+  Once the right object is found, 1040 of 1090 grasps succeed (95.4 %).
+- **Scissors** cause 12 of the 17 mask failures (category). The predicted masks extend one or two
+  pixels over the edge on the shaded side and fill part of the finger holes. This hardly matters for
+  tall objects, but scissors are less than 15 mm high.
+- The stage labels are not exact for borderline grasps, where any small change can decide the result: 12
+  episodes succeeded with the predicted mask although the same grasp with the true mask failed.
+- Both commands for an object often give the same mask, so the two rows are not independent.
+
+Reproduce with `uv run langgrasp benchmark pipeline` (about one hour on an i5-7300HQ).
+
 ## Oracle: grasping with ground-truth geometry
 
 100 scenes (seeds 0 to 99), 3 to 8 objects each, every object is grasped once from the same start

@@ -4,10 +4,10 @@ Language-guided robot grasping in simulation. Given a command such as "pick up t
 simulated Franka Panda arm finds the object with open-vocabulary vision models, locates it in 3D
 from an RGB-D camera and grasps it.
 
-**Status:** early development. Finding an object in the camera image from text works, and so does
-grasping from the depth image. Connecting the two is next.
+**Status:** early development. Direct commands work from text to lifted object. Indirect commands
+("something to drink from") and cluttered scenes are next.
 
-## Planned pipeline
+## Pipeline
 
 ```mermaid
 flowchart LR
@@ -26,40 +26,38 @@ flowchart LR
 Needs [uv](https://docs.astral.sh/uv/) and Python 3.12. Runs on Windows and Linux, no GPU needed.
 
 ```
-uv sync --extra viz
+uv sync --extra viz --extra perception
 uv run python assets/download.py
-uv run langgrasp run --scene 12 --object screwdriver --video outputs/screwdriver.mp4
+uv run langgrasp run --scene 12 --command "pick up the toy rhino" --video outputs/rhino.mp4
 ```
+
+The vision models (about 800 MB) are downloaded on first use. One command takes about 13 s on a laptop
+CPU, plus the simulation.
 
 Other commands:
 
 ```
-uv run langgrasp scene --seed 12         # camera image, depth and object masks
-uv run langgrasp benchmark oracle        # 100 scenes, about 7 minutes on 4 cores
-uv run langgrasp benchmark geometry      # the same with camera data instead of ground truth
-```
-
-Finding objects from text needs the vision models (about 800 MB, downloaded on first use):
-
-```
-uv sync --extra viz --extra perception
-uv run langgrasp perceive --scene 12 --prompt "toy dinosaur"
-uv run langgrasp benchmark perception    # 100 scenes, about 35 minutes on a laptop CPU
+uv run langgrasp scene --seed 12                    # camera image, depth and object masks
+uv run langgrasp perceive --scene 12 --prompt bowl  # only find the object
+uv run langgrasp run --scene 12 --object bowl       # grasp with ground truth, no models needed
+uv run langgrasp benchmark --help                   # oracle, geometry, perception, pipeline
 ```
 
 ## Results so far
 
-All results are for 100 random scenes with 3 to 8 objects that were not used for tuning. Details per
-object: [benchmarks/README.md](benchmarks/README.md).
+100 random scenes with 3 to 8 objects that were not used for tuning, every object once per row. A
+grasp succeeds if the object is lifted at least 10 cm and held for one second.
 
-**Grasping with ground-truth geometry (oracle).** Grasping with ground-truth geometry instead of camera images, which is the upper
-bound for the full pipeline. An episode succeeds if the object is lifted at least 10 cm and held for
-one second. **577 of 582 grasps succeeded (99.1 %, 95 %
-interval 98.0 to 99.6 %).**
+| | Success | 95 % interval |
+| --- | --- | --- |
+| Oracle: true object geometry | 577/582 (99.1 %) | 98.0 to 99.6 % |
+| Depth image with the true mask | 567/582 (97.4 %) | 95.8 to 98.4 % |
+| **Full pipeline, "pick up the mug"** | **524/582 (90.0 %)** | 87.3 to 92.2 % |
+| **Full pipeline, "pick up the yellow mug"** | **516/582 (88.7 %)** | 85.8 to 91.0 % |
 
-**Grasping from the depth image**, with the true object mask and simulated depth noise: **567 of 582
-(97.4 %, 95.8 to 98.4 %)**. Median errors are 4.6 mm in position, 0.9 degrees in yaw and 1.5 mm in
-height.
+Where the full pipeline fails (category commands, 58 failures): object not found 16, wrong object 18,
+mask not accurate enough 17, 3D estimate 7, grasp itself 0. Details, pose errors and the effect of
+depth noise: [benchmarks/README.md](benchmarks/README.md).
 
 **Text to mask.** OWLv2 finds the object and SAM 2.1 outlines it, about 13 s per command on an
 i5-7300HQ.

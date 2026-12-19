@@ -108,3 +108,20 @@ Non-obvious choices and the reasons for them, newest last.
   large dependency for them.
 - **No camera calibration.** Intrinsics and pose are known exactly in the simulation. On a real robot
   this step would be needed, and its error would add to the position error.
+
+## 2026-12-19 (M4: full pipeline)
+
+- **Failures are traced by replacing stages with ground truth.** The alternative, fixed limits such as
+  "a position error above 20 mm is a 3D failure", needs arbitrary numbers. In M3 the failed grasps
+  had the same position error as the successful ones, so such limits would have been misleading.
+- **The first broken stage gets the blame.** If the wrong object is selected, the grasp is not attempted
+  and the episode counts as "wrong object". Lifting the wrong object well is not a partial success.
+- **Direct commands are parsed with rules.** Removing the verb, politeness and article is enough for
+  "could you get the green mug?". It is instant and predictable, and a language model is only added
+  where rules cannot work: commands that do not name the object.
+- **Ground truth only judges.** `pipeline.py` receives the image, depth, mask and camera
+  parameters, nothing else.
+- **The grasps run in two worker processes** next to the vision models, and the result file is
+  written after every scene, because the benchmark takes about an hour.
+- **Weaknesses found on the test scenes are reported, not tuned away.** The masks of the scissors are
+  slightly too large. Fixing this with the test scenes in view would make the result too optimistic.
