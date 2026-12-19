@@ -1,6 +1,6 @@
 # Benchmarks
 
-All benchmarks use the same 100 scenes (seeds 0 to 99, 582 objects). Each one replaces less of the
+Unless noted otherwise, all benchmarks use the same 100 scenes (seeds 0 to 99, 582 objects). Each one replaces less of the
 pipeline with ground truth than the one before:
 
 | Benchmark | Object choice and mask | 3D geometry | Success |
@@ -9,6 +9,9 @@ pipeline with ground truth than the one before:
 | [Geometry](#geometry-grasping-from-the-depth-image) | true | depth image | 567/582 (97.4 %) |
 | [Full pipeline](#full-pipeline-from-command-to-lifted-object), category | from text | depth image | 524/582 (90.0 %) |
 | Full pipeline, description | from text | depth image | 516/582 (88.7 %) |
+| [Full pipeline, indirect](#indirect-commands) | from text, with language model | depth image | 471/582 (80.9 %) |
+
+[Cluttered scenes](#cluttered-scenes) have their own section.
 
 ## Full pipeline: from command to lifted object
 
@@ -68,7 +71,123 @@ What limits the pipeline:
   episodes succeeded with the predicted mask although the same grasp with the true mask failed.
 - Both commands for an object often give the same mask, so the two rows are not independent.
 
-Reproduce with `uv run langgrasp benchmark pipeline` (about one hour on an i5-7300HQ).
+Reproduce with `uv run langgrasp benchmark pipeline` (about one hour on an i5-7300HQ). It includes the
+indirect commands below, `--no-indirect` skips them.
+
+## Indirect commands
+
+Commands that do not name the object, such as "hand me something to drink from". The language model
+(LFM3-VL-2B) turns the request into up to three object names, without seeing the image. The detector
+then uses the first name with a score above the threshold. "Rules only" gives the request to the detector
+as it is.
+
+| Command | Right object | Success | 95 % interval | Not found | Wrong object | Mask | Geometry |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Direct, category | 548/582 | 524/582 (90.0 %) | 87.3 to 92.2 % | 16 | 18 | 17 | 7 |
+| Indirect, language model | 494/582 | 471/582 (80.9 %) | 77.5 to 83.9 % | 52 | 36 | 17 | 6 |
+| Indirect, rules only | 203/582 | 188/582 (32.3 %) | 28.6 to 36.2 % | 236 | 143 | 15 | - |
+
+**These intervals are too narrow for new requests.** There are only 28 different phrases, two per object
+(the mugs share theirs), and the model always gives the same answer to the same phrase. Resampling
+whole phrases instead of episodes gives 70 to 90 % for the language model. The phrases were written
+for this project before any model was tried on them, and the same phrases were used on the tuning
+scenes. Only the scenes are new here.
+
+The benchmark always sends these requests to the language model. `langgrasp run` decides by the first words
+and recognizes 20 of the 28 phrases, the others need `--reason`.
+
+Every phrase, worst first:
+
+| Request | Object | Names from the model | Normal | Cluttered |
+| --- | --- | --- | --- | --- |
+| something to wake me up in the morning | coffee_jar | alarm clock, phone ring | 0/22 | 0/23 |
+| the thing with caffeine in it | coffee_jar | coffee, tea | 1/19 | 0/20 |
+| the big safari animal that is not a cat | toy_rhino | lion, elephant, zebra | 11/27 | 2/22 |
+| the vehicle that is sent when a house burns | toy_truck | fire truck, fire engine | 10/23 | 9/26 |
+| the toy with wheels | toy_truck | car, truck, bike | 10/15 | 1/8 |
+| something to trim a thread | scissors | scissors, shears | 18/29 | 14/23 |
+| something to cut paper with | scissors | scissors, knife | 22/26 | 14/21 |
+| something to take for my health | pill_bottle | vitamin, fruit, vegetable | 15/17 | 10/15 |
+| something to see in the dark | flashlight | lantern, flashlight | 20/22 | 12/18 |
+| something to take the screws out of a battery cover | screwdriver | screwdriver, pruner | 15/17 | 14/19 |
+| something to take the lid off a tin of tomatoes | can_opener | can opener, scissors | 17/18 | 15/20 |
+| something to open a tin of beans | can_opener | can opener, knife | 15/16 | 10/13 |
+| something to use during a power cut | flashlight | flashlight, battery, charger | 17/18 | 16/20 |
+| the heavy African animal that poachers hunt for its horn | toy_rhino | rhino, elephant (specifically the african elephant) | 18/20 | 16/19 |
+| the prehistoric creature | toy_dinosaur | t-rex, tyrannosaurus | 17/20 | 20/22 |
+| my daily supplements | pill_bottle | vitamin, mineral, supplement | 25/27 | 20/24 |
+| something sticky to wrap a parcel | tape | tape, string, plastic wrap | 20/21 | 17/20 |
+| something to tighten a loose screw | screwdriver | screwdriver, wrench | 21/23 | 13/14 |
+| the big cat with a mane | toy_lion | lion | 20/20 | 15/18 |
+| something to drive a nail into the wall | hammer | hammer, screwdriver | 16/17 | 21/23 |
+| something to seal a cardboard box | tape | tape, zip tie | 13/13 | 12/14 |
+| something to serve soup in | bowl | bowl, cup | 24/24 | 22/24 |
+| something to eat cereal from | bowl | bowl, cup | 16/16 | 15/16 |
+| the animal that died out millions of years ago | toy_dinosaur | dinosaur, mammoth | 21/22 | 12/12 |
+| the king of the jungle | toy_lion | tiger, lion | 20/20 | 21/22 |
+| something to drink from | both mugs | cup, glass, bottle | 24/25 | 18/18 |
+| something to knock two wooden boards together | hammer | hammer, mallet | 30/30 | 17/18 |
+| something to pour hot tea into | both mugs | mug, cup | 15/15 | 22/22 |
+
+- **Three objects cause almost the whole loss.** Without coffee jar, toy truck and toy rhino, indirect
+  commands reach 421/456 and category commands 423/456.
+- **Wrong names:** "something to wake me up in the morning" gives an alarm clock, and "the big safari animal
+  that is not a cat" gives a lion first. The model ignores the "not".
+- **Good names, weak detector:** "fire truck" is correct, but its score is often below the threshold.
+- **A flawed phrase:** the jar is labelled decaf, so "the thing with caffeine in it" is not quite fair.
+- When both names lead to the same mask, direct and indirect episodes are identical, so the rows are not
+  independent.
+
+One request takes 6.2 s on an i5-7300HQ (median of 10, 4.3 to 8.2 s), plus 14 s to load the model. The
+process uses about 4.3 GB of memory.
+
+### Choice of the method
+
+Seeds 1000 to 1014 (tuning scenes), 164 indirect requests. The table counts how often the right object
+is selected, without grasping:
+
+| Method | Right object |
+| --- | --- |
+| Detector alone | 86/164 |
+| Names from the model, best score wins | 141/164 |
+| Names from the model, only the first | 144/164 |
+| Names from the model, first above the threshold | 148/164 |
+
+Showing the image to the model made it worse: 52 instead of 60 of the first 68 requests (seeds 1000 to
+1005), at 27 s instead of 5 s per request. This was not repeated on cluttered scenes.
+
+## Cluttered scenes
+
+50 scenes (seeds 0 to 49, 534 objects) with 9 to 12 objects and gaps down to 1 cm, instead of 3 to 8
+objects and 4 cm (`configs/scene_clutter.yaml`). No setting was changed for clutter.
+
+| | Normal | Cluttered | 95 % interval, cluttered |
+| --- | --- | --- | --- |
+| Oracle | 577/582 (99.1 %) | 498/534 (93.3 %) | 90.8 to 95.1 % |
+| Depth image with the true mask | 567/582 (97.4 %) | 494/534 (92.5 %) | 90.0 to 94.5 % |
+| Full pipeline, category | 524/582 (90.0 %) | 429/534 (80.3 %) | 76.8 to 83.5 % |
+| Full pipeline, description | 516/582 (88.7 %) | 425/534 (79.6 %) | 76.0 to 82.8 % |
+| Full pipeline, indirect | 471/582 (80.9 %) | 378/534 (70.8 %) | 66.8 to 74.5 % |
+| Full pipeline, indirect, rules only | 188/582 (32.3 %) | 168/534 (31.5 %) | 27.7 to 35.5 % |
+
+Failures in cluttered scenes:
+
+| Command | Not found | Wrong object | Mask | Geometry | Grasp |
+| --- | --- | --- | --- | --- | --- |
+| category | 16 | 51 | 12 | 10 | 16 |
+| description | 32 | 37 | 15 | 10 | 15 |
+| indirect | 56 | 63 | 11 | 10 | 16 |
+
+- **More look-alikes.** "Wrong object" grows from 3 % to 10 % of the category commands. The most common
+  mistakes are the pill bottle for the coffee jar (16) and the can opener for the flashlight (7).
+- **Less room for the fingers.** Even the oracle drops by 6 points. In 19 of its 36 failures there is no
+  collision-free grasp. Scissors are hit hardest (28 of 44 succeed).
+- **Clutter costs all commands about the same**, 9 to 10 points, so the language model does not make it
+  worse. It has no reason to, because it does not see the scene.
+- Objects never lie on top of each other. Real clutter is harder.
+
+Reproduce with `--scene-config configs/scene_clutter.yaml --scenes 50`, for the benchmarks `oracle`,
+`geometry` and `pipeline`.
 
 ## Oracle: grasping with ground-truth geometry
 

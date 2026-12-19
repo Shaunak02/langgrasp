@@ -125,3 +125,36 @@ Non-obvious choices and the reasons for them, newest last.
   written after every scene, because the benchmark takes about an hour.
 - **Weaknesses found on the test scenes are reported, not tuned away.** The masks of the scissors are
   slightly too large. Fixing this with the test scenes in view would make the result too optimistic.
+
+## 2026-12-19 (M5: indirect commands and clutter)
+
+- **The language model names objects, the detector finds them.** The model answers "what could you drink
+  from?" and the detector answers "where is a cup?". Each does what it is good at, and the names can
+  be read when something goes wrong.
+- **The model does not see the image.** This was not the original plan, which was to let it choose between
+  candidate objects. On the tuning scenes the image lowered the correct choices from 60 to 52 of 68 and
+  took five times as long. The cost is that the model cannot use the scene: it names an alarm clock
+  when there is only coffee on the table.
+- **Up to three names, the first confident one wins.** The model lists the most likely object first. Taking
+  the best score instead ignores that order and was worse (141 compared with 148 of 164).
+- **Only indirect requests go to the model.** Direct names got worse when they passed through it: "red and
+  black flashlight" became "red, black". A simple rule decides: requests that start with "something" or
+  "the thing", "the animal" and similar. It recognizes 20 of
+  the 28 benchmark phrases. The others, such as "the king of the jungle", need `--reason`. The
+  benchmark always uses the model for indirect requests, so it does not measure mistakes of this rule.
+- **LFM3-VL-2B instead of Qwen3.5-2B.** In short trials the Qwen model gave weaker names ("a cat" for sealing
+  a box) and needed 110 s for a question with an image. The comparison was small and not a
+  full benchmark. LFM3 has a more restrictive licence, which is stated in the README.
+- **16-bit weights with a custom linear layer.** The laptop has too little memory for 32-bit weights next to
+  everything else, and no 16-bit instructions. Single tokens are multiplied in 16 bit, longer inputs are
+  expanded to 32 bit first. 8-bit quantisation of weights and activations damaged the answers, and
+  with weights only it was slower.
+- **No code from the model repository.** The automatic loader wanted to run downloaded code. The library
+  contains the same classes, so the processor is built from those.
+- **The language model is freed before the vision models are loaded**, so both fit into memory.
+- **The detector alone is the baseline** for indirect requests. Without it, it would not be clear whether the
+  language model is worth 3.6 GB. It is: 81 % instead of 32 %.
+- **Clutter means more objects and smaller gaps, not piles.** The planner only knows top-down grasps of
+  objects standing on the table. No setting was changed, so the difference shows the effect of clutter.
+- **Results are also listed per phrase.** With 28 phrases and a deterministic model, a few bad answers decide
+  the total. Phrases with bad answers stayed in and the instruction was not changed afterwards.
