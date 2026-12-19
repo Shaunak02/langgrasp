@@ -1,0 +1,1231 @@
+{
+ "perception_config": {
+  "detector": {
+   "model": "IDEA-Research/grounding-dino-tiny",
+   "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+   "type": "grounding_dino",
+   "threshold": 0.3
+  },
+  "segmenter": {
+   "model": "facebook/sam2.1-hiera-tiny",
+   "revision": "de431c4043854a71d8101e17995dfe596bf101a5"
+  }
+ },
+ "seeds": [
+  1000,
+  1009
+ ],
+ "latency_single_prompt": {
+  "detect_s": 12.36,
+  "segment_s": 3.0
+ },
+ "by_kind": {
+  "category": {
+   "prompts": 55,
+   "correct": 44,
+   "correct_rate": 0.8,
+   "ci95": [
+    0.6763,
+    0.8845
+   ],
+   "wrong_object": 11,
+   "background": 0,
+   "not_found": 0,
+   "mean_iou_correct": 0.9498
+  },
+  "description": {
+   "prompts": 55,
+   "correct": 48,
+   "correct_rate": 0.8727,
+   "ci95": [
+    0.7598,
+    0.937
+   ],
+   "wrong_object": 7,
+   "background": 0,
+   "not_found": 0,
+   "mean_iou_correct": 0.9503
+  }
+ },
+ "absent": {
+  "prompts": 20,
+  "rejected": 2,
+  "rejection_rate": 0.1,
+  "ci95": [
+   0.0279,
+   0.301
+  ]
+ },
+ "queries": [
+  {
+   "seed": 1000,
+   "prompt": "toy lion",
+   "kind": "category",
+   "target": "toy_lion",
+   "score": 0.7998,
+   "selected": "toy_dinosaur",
+   "iou": 0.0
+  },
+  {
+   "seed": 1000,
+   "prompt": "lion figurine",
+   "kind": "description",
+   "target": "toy_lion",
+   "score": 0.8289,
+   "selected": "toy_lion",
+   "iou": 0.9267
+  },
+  {
+   "seed": 1000,
+   "prompt": "roll of tape",
+   "kind": "category",
+   "target": "tape",
+   "score": 0.5713,
+   "selected": "green_mug",
+   "iou": 0.0
+  },
+  {
+   "seed": 1000,
+   "prompt": "silver duct tape",
+   "kind": "description",
+   "target": "tape",
+   "score": 0.6436,
+   "selected": "green_mug",
+   "iou": 0.0
+  },
+  {
+   "seed": 1000,
+   "prompt": "mug",
+   "kind": "category",
+   "target": "green_mug",
+   "score": 0.7565,
+   "selected": "green_mug",
+   "iou": 0.9847
+  },
+  {
+   "seed": 1000,
+   "prompt": "green mug",
+   "kind": "description",
+   "target": "green_mug",
+   "score": 0.9339,
+   "selected": "green_mug",
+   "iou": 0.9847
+  },
+  {
+   "seed": 1000,
+   "prompt": "toy dinosaur",
+   "kind": "category",
+   "target": "toy_dinosaur",
+   "score": 0.8058,
+   "selected": "toy_dinosaur",
+   "iou": 0.9636
+  },
+  {
+   "seed": 1000,
+   "prompt": "triceratops figurine",
+   "kind": "description",
+   "target": "toy_dinosaur",
+   "score": 0.792,
+   "selected": "toy_dinosaur",
+   "iou": 0.9636
+  },
+  {
+   "seed": 1000,
+   "prompt": "screwdriver",
+   "kind": "absent",
+   "target": null,
+   "score": 0.2064,
+   "selected": "toy_lion",
+   "iou": 0.0
+  },
+  {
+   "seed": 1000,
+   "prompt": "scissors",
+   "kind": "absent",
+   "target": null,
+   "score": 0.2481,
+   "selected": "toy_lion",
+   "iou": 0.0
+  },
+  {
+   "seed": 1001,
+   "prompt": "screwdriver",
+   "kind": "category",
+   "target": "screwdriver",
+   "score": 0.6531,
+   "selected": "screwdriver",
+   "iou": 0.9069
+  },
+  {
+   "seed": 1001,
+   "prompt": "screwdriver with a blue handle",
+   "kind": "description",
+   "target": "screwdriver",
+   "score": 0.681,
+   "selected": "screwdriver",
+   "iou": 0.9064
+  },
+  {
+   "seed": 1001,
+   "prompt": "toy lion",
+   "kind": "category",
+   "target": "toy_lion",
+   "score": 0.8008,
+   "selected": "toy_lion",
+   "iou": 0.925
+  },
+  {
+   "seed": 1001,
+   "prompt": "lion figurine",
+   "kind": "description",
+   "target": "toy_lion",
+   "score": 0.8621,
+   "selected": "toy_lion",
+   "iou": 0.925
+  },
+  {
+   "seed": 1001,
+   "prompt": "toy truck",
+   "kind": "category",
+   "target": "toy_truck",
+   "score": 0.8209,
+   "selected": "toy_truck",
+   "iou": 0.9827
+  },
+  {
+   "seed": 1001,
+   "prompt": "red toy fire truck",
+   "kind": "description",
+   "target": "toy_truck",
+   "score": 0.8755,
+   "selected": "toy_truck",
+   "iou": 0.9824
+  },
+  {
+   "seed": 1001,
+   "prompt": "coffee jar",
+   "kind": "category",
+   "target": "coffee_jar",
+   "score": 0.7029,
+   "selected": "pill_bottle",
+   "iou": 0.0
+  },
+  {
+   "seed": 1001,
+   "prompt": "jar of instant coffee",
+   "kind": "description",
+   "target": "coffee_jar",
+   "score": 0.74,
+   "selected": "pill_bottle",
+   "iou": 0.0
+  },
+  {
+   "seed": 1001,
+   "prompt": "bowl",
+   "kind": "category",
+   "target": "bowl",
+   "score": 0.6222,
+   "selected": "green_mug",
+   "iou": 0.0
+  },
+  {
+   "seed": 1001,
+   "prompt": "small yellow bowl",
+   "kind": "description",
+   "target": "bowl",
+   "score": 0.5883,
+   "selected": "bowl",
+   "iou": 0.9816
+  },
+  {
+   "seed": 1001,
+   "prompt": "pill bottle",
+   "kind": "category",
+   "target": "pill_bottle",
+   "score": 0.7062,
+   "selected": "pill_bottle",
+   "iou": 0.9877
+  },
+  {
+   "seed": 1001,
+   "prompt": "white medicine bottle",
+   "kind": "description",
+   "target": "pill_bottle",
+   "score": 0.8464,
+   "selected": "pill_bottle",
+   "iou": 0.9879
+  },
+  {
+   "seed": 1001,
+   "prompt": "mug",
+   "kind": "category",
+   "target": "green_mug",
+   "score": 0.566,
+   "selected": "green_mug",
+   "iou": 0.9863
+  },
+  {
+   "seed": 1001,
+   "prompt": "green mug",
+   "kind": "description",
+   "target": "green_mug",
+   "score": 0.7393,
+   "selected": "green_mug",
+   "iou": 0.9866
+  },
+  {
+   "seed": 1001,
+   "prompt": "hammer",
+   "kind": "category",
+   "target": "hammer",
+   "score": 0.5648,
+   "selected": "coffee_jar",
+   "iou": 0.3515
+  },
+  {
+   "seed": 1001,
+   "prompt": "black rubber mallet",
+   "kind": "description",
+   "target": "hammer",
+   "score": 0.7129,
+   "selected": "coffee_jar",
+   "iou": 0.3518
+  },
+  {
+   "seed": 1001,
+   "prompt": "flashlight",
+   "kind": "absent",
+   "target": null,
+   "score": 0.5936,
+   "selected": "coffee_jar",
+   "iou": 0.0
+  },
+  {
+   "seed": 1001,
+   "prompt": "toy dinosaur",
+   "kind": "absent",
+   "target": null,
+   "score": 0.7338,
+   "selected": "toy_lion",
+   "iou": 0.0
+  },
+  {
+   "seed": 1002,
+   "prompt": "scissors",
+   "kind": "category",
+   "target": "scissors",
+   "score": 0.8161,
+   "selected": "scissors",
+   "iou": 0.8365
+  },
+  {
+   "seed": 1002,
+   "prompt": "pair of red scissors",
+   "kind": "description",
+   "target": "scissors",
+   "score": 0.7675,
+   "selected": "scissors",
+   "iou": 0.8333
+  },
+  {
+   "seed": 1002,
+   "prompt": "screwdriver",
+   "kind": "category",
+   "target": "screwdriver",
+   "score": 0.6002,
+   "selected": "screwdriver",
+   "iou": 0.8718
+  },
+  {
+   "seed": 1002,
+   "prompt": "screwdriver with a blue handle",
+   "kind": "description",
+   "target": "screwdriver",
+   "score": 0.7371,
+   "selected": "screwdriver",
+   "iou": 0.8649
+  },
+  {
+   "seed": 1002,
+   "prompt": "flashlight",
+   "kind": "category",
+   "target": "flashlight",
+   "score": 0.5927,
+   "selected": "flashlight",
+   "iou": 0.9789
+  },
+  {
+   "seed": 1002,
+   "prompt": "red and black flashlight",
+   "kind": "description",
+   "target": "flashlight",
+   "score": 0.6288,
+   "selected": "flashlight",
+   "iou": 0.9784
+  },
+  {
+   "seed": 1002,
+   "prompt": "roll of tape",
+   "kind": "category",
+   "target": "tape",
+   "score": 0.6373,
+   "selected": "tape",
+   "iou": 0.9564
+  },
+  {
+   "seed": 1002,
+   "prompt": "silver duct tape",
+   "kind": "description",
+   "target": "tape",
+   "score": 0.5663,
+   "selected": "tape",
+   "iou": 0.9546
+  },
+  {
+   "seed": 1002,
+   "prompt": "toy lion",
+   "kind": "category",
+   "target": "toy_lion",
+   "score": 0.6694,
+   "selected": "toy_lion",
+   "iou": 0.908
+  },
+  {
+   "seed": 1002,
+   "prompt": "lion figurine",
+   "kind": "description",
+   "target": "toy_lion",
+   "score": 0.7367,
+   "selected": "toy_lion",
+   "iou": 0.908
+  },
+  {
+   "seed": 1002,
+   "prompt": "toy dinosaur",
+   "kind": "category",
+   "target": "toy_dinosaur",
+   "score": 0.6211,
+   "selected": "toy_lion",
+   "iou": 0.0
+  },
+  {
+   "seed": 1002,
+   "prompt": "triceratops figurine",
+   "kind": "description",
+   "target": "toy_dinosaur",
+   "score": 0.6155,
+   "selected": "toy_lion",
+   "iou": 0.0
+  },
+  {
+   "seed": 1002,
+   "prompt": "toy rhino",
+   "kind": "absent",
+   "target": null,
+   "score": 0.6403,
+   "selected": "toy_dinosaur",
+   "iou": 0.0
+  },
+  {
+   "seed": 1002,
+   "prompt": "mug",
+   "kind": "absent",
+   "target": null,
+   "score": 0.433,
+   "selected": "flashlight",
+   "iou": 0.0
+  },
+  {
+   "seed": 1003,
+   "prompt": "coffee jar",
+   "kind": "category",
+   "target": "coffee_jar",
+   "score": 0.8401,
+   "selected": "pill_bottle",
+   "iou": 0.0
+  },
+  {
+   "seed": 1003,
+   "prompt": "jar of instant coffee",
+   "kind": "description",
+   "target": "coffee_jar",
+   "score": 0.8481,
+   "selected": "pill_bottle",
+   "iou": 0.0
+  },
+  {
+   "seed": 1003,
+   "prompt": "toy truck",
+   "kind": "category",
+   "target": "toy_truck",
+   "score": 0.5804,
+   "selected": "toy_truck",
+   "iou": 0.9556
+  },
+  {
+   "seed": 1003,
+   "prompt": "red toy fire truck",
+   "kind": "description",
+   "target": "toy_truck",
+   "score": 0.7596,
+   "selected": "toy_truck",
+   "iou": 0.9563
+  },
+  {
+   "seed": 1003,
+   "prompt": "flashlight",
+   "kind": "category",
+   "target": "flashlight",
+   "score": 0.6041,
+   "selected": "toy_truck",
+   "iou": 0.0
+  },
+  {
+   "seed": 1003,
+   "prompt": "red and black flashlight",
+   "kind": "description",
+   "target": "flashlight",
+   "score": 0.6027,
+   "selected": "toy_truck",
+   "iou": 0.0
+  },
+  {
+   "seed": 1003,
+   "prompt": "pill bottle",
+   "kind": "category",
+   "target": "pill_bottle",
+   "score": 0.7929,
+   "selected": "pill_bottle",
+   "iou": 0.9859
+  },
+  {
+   "seed": 1003,
+   "prompt": "white medicine bottle",
+   "kind": "description",
+   "target": "pill_bottle",
+   "score": 0.8482,
+   "selected": "pill_bottle",
+   "iou": 0.9859
+  },
+  {
+   "seed": 1003,
+   "prompt": "toy dinosaur",
+   "kind": "absent",
+   "target": null,
+   "score": 0.5416,
+   "selected": "toy_truck",
+   "iou": 0.0
+  },
+  {
+   "seed": 1003,
+   "prompt": "toy lion",
+   "kind": "absent",
+   "target": null,
+   "score": 0.5451,
+   "selected": "toy_truck",
+   "iou": 0.0
+  },
+  {
+   "seed": 1004,
+   "prompt": "mug",
+   "kind": "category",
+   "target": "green_mug",
+   "score": 0.7447,
+   "selected": "green_mug",
+   "iou": 0.9728
+  },
+  {
+   "seed": 1004,
+   "prompt": "green mug",
+   "kind": "description",
+   "target": "green_mug",
+   "score": 0.8588,
+   "selected": "green_mug",
+   "iou": 0.9729
+  },
+  {
+   "seed": 1004,
+   "prompt": "bowl",
+   "kind": "category",
+   "target": "bowl",
+   "score": 0.7051,
+   "selected": "bowl",
+   "iou": 0.9864
+  },
+  {
+   "seed": 1004,
+   "prompt": "small yellow bowl",
+   "kind": "description",
+   "target": "bowl",
+   "score": 0.811,
+   "selected": "bowl",
+   "iou": 0.9877
+  },
+  {
+   "seed": 1004,
+   "prompt": "can opener",
+   "kind": "category",
+   "target": "can_opener",
+   "score": 0.6581,
+   "selected": "can_opener",
+   "iou": 0.981
+  },
+  {
+   "seed": 1004,
+   "prompt": "black can opener",
+   "kind": "description",
+   "target": "can_opener",
+   "score": 0.6929,
+   "selected": "can_opener",
+   "iou": 0.9816
+  },
+  {
+   "seed": 1004,
+   "prompt": "toy rhino",
+   "kind": "category",
+   "target": "toy_rhino",
+   "score": 0.7893,
+   "selected": "toy_rhino",
+   "iou": 0.9605
+  },
+  {
+   "seed": 1004,
+   "prompt": "grey rhinoceros figurine",
+   "kind": "description",
+   "target": "toy_rhino",
+   "score": 0.6822,
+   "selected": "toy_rhino",
+   "iou": 0.9601
+  },
+  {
+   "seed": 1004,
+   "prompt": "toy lion",
+   "kind": "category",
+   "target": "toy_lion",
+   "score": 0.7616,
+   "selected": "toy_rhino",
+   "iou": 0.0
+  },
+  {
+   "seed": 1004,
+   "prompt": "lion figurine",
+   "kind": "description",
+   "target": "toy_lion",
+   "score": 0.7917,
+   "selected": "toy_lion",
+   "iou": 0.9388
+  },
+  {
+   "seed": 1004,
+   "prompt": "coffee jar",
+   "kind": "category",
+   "target": "coffee_jar",
+   "score": 0.8214,
+   "selected": "coffee_jar",
+   "iou": 0.983
+  },
+  {
+   "seed": 1004,
+   "prompt": "jar of instant coffee",
+   "kind": "description",
+   "target": "coffee_jar",
+   "score": 0.8176,
+   "selected": "coffee_jar",
+   "iou": 0.983
+  },
+  {
+   "seed": 1004,
+   "prompt": "screwdriver",
+   "kind": "category",
+   "target": "screwdriver",
+   "score": 0.5492,
+   "selected": "screwdriver",
+   "iou": 0.9216
+  },
+  {
+   "seed": 1004,
+   "prompt": "screwdriver with a blue handle",
+   "kind": "description",
+   "target": "screwdriver",
+   "score": 0.7629,
+   "selected": "screwdriver",
+   "iou": 0.9211
+  },
+  {
+   "seed": 1004,
+   "prompt": "hammer",
+   "kind": "absent",
+   "target": null,
+   "score": 0.459,
+   "selected": "screwdriver",
+   "iou": 0.0
+  },
+  {
+   "seed": 1004,
+   "prompt": "scissors",
+   "kind": "absent",
+   "target": null,
+   "score": 0.4243,
+   "selected": "screwdriver",
+   "iou": 0.0
+  },
+  {
+   "seed": 1005,
+   "prompt": "bowl",
+   "kind": "category",
+   "target": "bowl",
+   "score": 0.7202,
+   "selected": "bowl",
+   "iou": 0.9794
+  },
+  {
+   "seed": 1005,
+   "prompt": "small yellow bowl",
+   "kind": "description",
+   "target": "bowl",
+   "score": 0.8724,
+   "selected": "bowl",
+   "iou": 0.9802
+  },
+  {
+   "seed": 1005,
+   "prompt": "toy dinosaur",
+   "kind": "category",
+   "target": "toy_dinosaur",
+   "score": 0.7331,
+   "selected": "toy_dinosaur",
+   "iou": 0.9429
+  },
+  {
+   "seed": 1005,
+   "prompt": "triceratops figurine",
+   "kind": "description",
+   "target": "toy_dinosaur",
+   "score": 0.7128,
+   "selected": "toy_dinosaur",
+   "iou": 0.9429
+  },
+  {
+   "seed": 1005,
+   "prompt": "pill bottle",
+   "kind": "category",
+   "target": "pill_bottle",
+   "score": 0.788,
+   "selected": "pill_bottle",
+   "iou": 0.989
+  },
+  {
+   "seed": 1005,
+   "prompt": "white medicine bottle",
+   "kind": "description",
+   "target": "pill_bottle",
+   "score": 0.8862,
+   "selected": "pill_bottle",
+   "iou": 0.989
+  },
+  {
+   "seed": 1005,
+   "prompt": "hammer",
+   "kind": "category",
+   "target": "hammer",
+   "score": 0.6544,
+   "selected": "hammer",
+   "iou": 0.971
+  },
+  {
+   "seed": 1005,
+   "prompt": "black rubber mallet",
+   "kind": "description",
+   "target": "hammer",
+   "score": 0.8567,
+   "selected": "hammer",
+   "iou": 0.9702
+  },
+  {
+   "seed": 1005,
+   "prompt": "toy lion",
+   "kind": "category",
+   "target": "toy_lion",
+   "score": 0.7359,
+   "selected": "toy_lion",
+   "iou": 0.9219
+  },
+  {
+   "seed": 1005,
+   "prompt": "lion figurine",
+   "kind": "description",
+   "target": "toy_lion",
+   "score": 0.7609,
+   "selected": "toy_lion",
+   "iou": 0.9219
+  },
+  {
+   "seed": 1005,
+   "prompt": "coffee jar",
+   "kind": "absent",
+   "target": null,
+   "score": 0.8605,
+   "selected": "pill_bottle",
+   "iou": 0.0
+  },
+  {
+   "seed": 1005,
+   "prompt": "toy rhino",
+   "kind": "absent",
+   "target": null,
+   "score": 0.7574,
+   "selected": "toy_lion",
+   "iou": 0.0
+  },
+  {
+   "seed": 1006,
+   "prompt": "mug",
+   "kind": "category",
+   "target": "yellow_mug",
+   "score": 0.7126,
+   "selected": "yellow_mug",
+   "iou": 0.9815
+  },
+  {
+   "seed": 1006,
+   "prompt": "yellow mug",
+   "kind": "description",
+   "target": "yellow_mug",
+   "score": 0.8391,
+   "selected": "yellow_mug",
+   "iou": 0.9815
+  },
+  {
+   "seed": 1006,
+   "prompt": "toy rhino",
+   "kind": "category",
+   "target": "toy_rhino",
+   "score": 0.7938,
+   "selected": "toy_rhino",
+   "iou": 0.9522
+  },
+  {
+   "seed": 1006,
+   "prompt": "grey rhinoceros figurine",
+   "kind": "description",
+   "target": "toy_rhino",
+   "score": 0.7173,
+   "selected": "toy_rhino",
+   "iou": 0.9522
+  },
+  {
+   "seed": 1006,
+   "prompt": "flashlight",
+   "kind": "category",
+   "target": "flashlight",
+   "score": 0.6169,
+   "selected": "flashlight",
+   "iou": 0.9802
+  },
+  {
+   "seed": 1006,
+   "prompt": "red and black flashlight",
+   "kind": "description",
+   "target": "flashlight",
+   "score": 0.6328,
+   "selected": "flashlight",
+   "iou": 0.9802
+  },
+  {
+   "seed": 1006,
+   "prompt": "scissors",
+   "kind": "category",
+   "target": "scissors",
+   "score": 0.9038,
+   "selected": "scissors",
+   "iou": 0.8532
+  },
+  {
+   "seed": 1006,
+   "prompt": "pair of red scissors",
+   "kind": "description",
+   "target": "scissors",
+   "score": 0.8645,
+   "selected": "scissors",
+   "iou": 0.851
+  },
+  {
+   "seed": 1006,
+   "prompt": "pill bottle",
+   "kind": "category",
+   "target": "pill_bottle",
+   "score": 0.7874,
+   "selected": "pill_bottle",
+   "iou": 0.9873
+  },
+  {
+   "seed": 1006,
+   "prompt": "white medicine bottle",
+   "kind": "description",
+   "target": "pill_bottle",
+   "score": 0.8794,
+   "selected": "pill_bottle",
+   "iou": 0.9873
+  },
+  {
+   "seed": 1006,
+   "prompt": "can opener",
+   "kind": "category",
+   "target": "can_opener",
+   "score": 0.6221,
+   "selected": "can_opener",
+   "iou": 0.9785
+  },
+  {
+   "seed": 1006,
+   "prompt": "black can opener",
+   "kind": "description",
+   "target": "can_opener",
+   "score": 0.6591,
+   "selected": "can_opener",
+   "iou": 0.9782
+  },
+  {
+   "seed": 1006,
+   "prompt": "screwdriver",
+   "kind": "absent",
+   "target": null,
+   "score": 0.5056,
+   "selected": "scissors",
+   "iou": 0.0
+  },
+  {
+   "seed": 1006,
+   "prompt": "coffee jar",
+   "kind": "absent",
+   "target": null,
+   "score": 0.7987,
+   "selected": "pill_bottle",
+   "iou": 0.0
+  },
+  {
+   "seed": 1007,
+   "prompt": "bowl",
+   "kind": "category",
+   "target": "bowl",
+   "score": 0.7676,
+   "selected": "bowl",
+   "iou": 0.9855
+  },
+  {
+   "seed": 1007,
+   "prompt": "small yellow bowl",
+   "kind": "description",
+   "target": "bowl",
+   "score": 0.8848,
+   "selected": "bowl",
+   "iou": 0.9861
+  },
+  {
+   "seed": 1007,
+   "prompt": "toy lion",
+   "kind": "category",
+   "target": "toy_lion",
+   "score": 0.8455,
+   "selected": "toy_lion",
+   "iou": 0.9154
+  },
+  {
+   "seed": 1007,
+   "prompt": "lion figurine",
+   "kind": "description",
+   "target": "toy_lion",
+   "score": 0.8732,
+   "selected": "toy_lion",
+   "iou": 0.9159
+  },
+  {
+   "seed": 1007,
+   "prompt": "screwdriver",
+   "kind": "category",
+   "target": "screwdriver",
+   "score": 0.5442,
+   "selected": "screwdriver",
+   "iou": 0.8574
+  },
+  {
+   "seed": 1007,
+   "prompt": "screwdriver with a blue handle",
+   "kind": "description",
+   "target": "screwdriver",
+   "score": 0.7638,
+   "selected": "screwdriver",
+   "iou": 0.852
+  },
+  {
+   "seed": 1007,
+   "prompt": "flashlight",
+   "kind": "absent",
+   "target": null,
+   "score": 0.6407,
+   "selected": "screwdriver",
+   "iou": 0.0
+  },
+  {
+   "seed": 1007,
+   "prompt": "roll of tape",
+   "kind": "absent",
+   "target": null,
+   "score": 0.5918,
+   "selected": "bowl",
+   "iou": 0.0
+  },
+  {
+   "seed": 1008,
+   "prompt": "screwdriver",
+   "kind": "category",
+   "target": "screwdriver",
+   "score": 0.6629,
+   "selected": "screwdriver",
+   "iou": 0.9046
+  },
+  {
+   "seed": 1008,
+   "prompt": "screwdriver with a blue handle",
+   "kind": "description",
+   "target": "screwdriver",
+   "score": 0.6532,
+   "selected": "screwdriver",
+   "iou": 0.9043
+  },
+  {
+   "seed": 1008,
+   "prompt": "mug",
+   "kind": "category",
+   "target": "yellow_mug",
+   "score": 0.8234,
+   "selected": "yellow_mug",
+   "iou": 0.9829
+  },
+  {
+   "seed": 1008,
+   "prompt": "yellow mug",
+   "kind": "description",
+   "target": "yellow_mug",
+   "score": 0.8969,
+   "selected": "yellow_mug",
+   "iou": 0.9829
+  },
+  {
+   "seed": 1008,
+   "prompt": "flashlight",
+   "kind": "category",
+   "target": "flashlight",
+   "score": 0.6093,
+   "selected": "can_opener",
+   "iou": 0.0
+  },
+  {
+   "seed": 1008,
+   "prompt": "red and black flashlight",
+   "kind": "description",
+   "target": "flashlight",
+   "score": 0.6037,
+   "selected": "flashlight",
+   "iou": 0.98
+  },
+  {
+   "seed": 1008,
+   "prompt": "roll of tape",
+   "kind": "category",
+   "target": "tape",
+   "score": 0.6109,
+   "selected": "tape",
+   "iou": 0.9555
+  },
+  {
+   "seed": 1008,
+   "prompt": "silver duct tape",
+   "kind": "description",
+   "target": "tape",
+   "score": 0.5776,
+   "selected": "yellow_mug",
+   "iou": 0.0
+  },
+  {
+   "seed": 1008,
+   "prompt": "can opener",
+   "kind": "category",
+   "target": "can_opener",
+   "score": 0.5924,
+   "selected": "can_opener",
+   "iou": 0.9634
+  },
+  {
+   "seed": 1008,
+   "prompt": "black can opener",
+   "kind": "description",
+   "target": "can_opener",
+   "score": 0.6121,
+   "selected": "can_opener",
+   "iou": 0.9638
+  },
+  {
+   "seed": 1008,
+   "prompt": "toy lion",
+   "kind": "absent",
+   "target": null,
+   "score": 0.5319,
+   "selected": "flashlight",
+   "iou": 0.0
+  },
+  {
+   "seed": 1008,
+   "prompt": "coffee jar",
+   "kind": "absent",
+   "target": null,
+   "score": 0.785,
+   "selected": "yellow_mug",
+   "iou": 0.0
+  },
+  {
+   "seed": 1009,
+   "prompt": "bowl",
+   "kind": "category",
+   "target": "bowl",
+   "score": 0.6669,
+   "selected": "bowl",
+   "iou": 0.9909
+  },
+  {
+   "seed": 1009,
+   "prompt": "small yellow bowl",
+   "kind": "description",
+   "target": "bowl",
+   "score": 0.7986,
+   "selected": "bowl",
+   "iou": 0.9909
+  },
+  {
+   "seed": 1009,
+   "prompt": "mug",
+   "kind": "category",
+   "target": "yellow_mug",
+   "score": 0.7659,
+   "selected": "yellow_mug",
+   "iou": 0.9376
+  },
+  {
+   "seed": 1009,
+   "prompt": "yellow mug",
+   "kind": "description",
+   "target": "yellow_mug",
+   "score": 0.8978,
+   "selected": "yellow_mug",
+   "iou": 0.9376
+  },
+  {
+   "seed": 1009,
+   "prompt": "toy truck",
+   "kind": "category",
+   "target": "toy_truck",
+   "score": 0.5861,
+   "selected": "toy_truck",
+   "iou": 0.9549
+  },
+  {
+   "seed": 1009,
+   "prompt": "red toy fire truck",
+   "kind": "description",
+   "target": "toy_truck",
+   "score": 0.7651,
+   "selected": "toy_truck",
+   "iou": 0.9549
+  },
+  {
+   "seed": 1009,
+   "prompt": "flashlight",
+   "kind": "category",
+   "target": "flashlight",
+   "score": 0.5999,
+   "selected": "scissors",
+   "iou": 0.0
+  },
+  {
+   "seed": 1009,
+   "prompt": "red and black flashlight",
+   "kind": "description",
+   "target": "flashlight",
+   "score": 0.6029,
+   "selected": "flashlight",
+   "iou": 0.9736
+  },
+  {
+   "seed": 1009,
+   "prompt": "coffee jar",
+   "kind": "category",
+   "target": "coffee_jar",
+   "score": 0.7546,
+   "selected": "coffee_jar",
+   "iou": 0.9901
+  },
+  {
+   "seed": 1009,
+   "prompt": "jar of instant coffee",
+   "kind": "description",
+   "target": "coffee_jar",
+   "score": 0.7502,
+   "selected": "coffee_jar",
+   "iou": 0.9901
+  },
+  {
+   "seed": 1009,
+   "prompt": "toy lion",
+   "kind": "category",
+   "target": "toy_lion",
+   "score": 0.7025,
+   "selected": "toy_lion",
+   "iou": 0.9055
+  },
+  {
+   "seed": 1009,
+   "prompt": "lion figurine",
+   "kind": "description",
+   "target": "toy_lion",
+   "score": 0.7473,
+   "selected": "toy_lion",
+   "iou": 0.9055
+  },
+  {
+   "seed": 1009,
+   "prompt": "scissors",
+   "kind": "category",
+   "target": "scissors",
+   "score": 0.9266,
+   "selected": "scissors",
+   "iou": 0.8756
+  },
+  {
+   "seed": 1009,
+   "prompt": "pair of red scissors",
+   "kind": "description",
+   "target": "scissors",
+   "score": 0.8498,
+   "selected": "scissors",
+   "iou": 0.8718
+  },
+  {
+   "seed": 1009,
+   "prompt": "hammer",
+   "kind": "absent",
+   "target": null,
+   "score": 0.4327,
+   "selected": "scissors",
+   "iou": 0.0
+  },
+  {
+   "seed": 1009,
+   "prompt": "can opener",
+   "kind": "absent",
+   "target": null,
+   "score": 0.6439,
+   "selected": "scissors",
+   "iou": 0.0
+  }
+ ]
+}

@@ -56,3 +56,30 @@ Non-obvious choices and the reasons for them, newest last.
 - **Separate seeds for tuning and reporting.** Parameters were tuned on seeds 1000 to 1039, the
   published result uses seeds 0 to 99.
 - **Wilson interval for success rates.** The usual normal approximation fails close to 100 %.
+
+## 2026-12-19 (M2: text to mask)
+
+- **Two models instead of one: a detector finds the object, SAM 2.1 outlines it.** The detector
+  understands text but returns only boxes. SAM 2.1 does not understand text but gives accurate masks
+  from a box. SAM 3 does both, but it has 860 million parameters, restricted access and its own
+  licence, so it does not fit a laptop CPU or a project that anyone should be able to run.
+- **OWLv2 rather than Grounding DINO.** On the same 10 tuning scenes OWLv2 found the right object for
+  53 of 55 category prompts, Grounding DINO tiny for 44 of 55. OWLv2 encodes the image separately
+  from the text, so many prompts cost about as much as one. Grounding DINO needs a full pass for
+  each prompt. It stays available through `configs/perception_grounding_dino.yaml`.
+- **Boxes centred outside the workspace are ignored.** For "silver duct tape" OWLv2 preferred the
+  robot base. Camera pose and workspace are known, so this needs no ground truth. On the tuning
+  scenes it raised this prompt from 1 to 9 of 10.
+- **Low score threshold of 0.1.** A higher threshold refuses more commands for objects that are not
+  there, but also refuses correct ones: on the tuning scenes, going from 0.1 to 0.3 raises the
+  refusal rate from 52 to 86 %, but loses 13 (category) to 24 (description) percentage points of the
+  correct answers.
+  The score says how similar the best box is, not whether the object exists, so look-alikes score
+  high.
+- **Prompts for missing objects are part of the benchmark.** Without them the threshold would look
+  useless and the best setting would be zero.
+- **Correct object and mask quality are separate numbers.** Picking the wrong object and outlining
+  the right one badly are different faults with different fixes.
+- **Prompts were not tuned.** Each object has a category name and one description written before the
+  first run, including the ones that work badly ("coffee jar").
+- **Models are pinned to a commit**, like the meshes, so results can be reproduced.

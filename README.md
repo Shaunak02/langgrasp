@@ -4,8 +4,8 @@ Language-guided robot grasping in simulation. Given a command such as "pick up t
 simulated Franka Panda arm finds the object with open-vocabulary vision models, locates it in 3D
 from an RGB-D camera and grasps it.
 
-**Status:** early development. Simulation and grasping with ground-truth object geometry work;
-perception and language are next.
+**Status:** early development. Grasping with ground-truth geometry works, and so does finding an
+object in the camera image from text. Connecting the two is next.
 
 ## Planned pipeline
 
@@ -35,15 +35,37 @@ Other commands:
 
 ```
 uv run langgrasp scene --seed 12         # camera image, depth and object masks
-uv run langgrasp benchmark --scenes 100  # oracle benchmark, about 7 minutes on 4 cores
+uv run langgrasp benchmark oracle        # 100 scenes, about 7 minutes on 4 cores
+```
+
+Finding objects from text needs the vision models (about 800 MB, downloaded on first use):
+
+```
+uv sync --extra viz --extra perception
+uv run langgrasp perceive --scene 12 --prompt "toy dinosaur"
+uv run langgrasp benchmark perception    # 100 scenes, about 35 minutes on a laptop CPU
 ```
 
 ## Results so far
 
-Oracle benchmark: grasping with ground-truth geometry instead of camera images, which is the upper
+All results are for 100 random scenes with 3 to 8 objects that were not used for tuning. Details per
+object: [benchmarks/README.md](benchmarks/README.md).
+
+**Grasping with ground-truth geometry (oracle).** Grasping with ground-truth geometry instead of camera images, which is the upper
 bound for the full pipeline. An episode succeeds if the object is lifted at least 10 cm and held for
-one second. Over 100 random scenes with 3 to 8 objects, **577 of 582 grasps succeeded (99.1 %, 95 %
-interval 98.0 to 99.6 %)**. Details per object: [benchmarks/README.md](benchmarks/README.md).
+one second. **577 of 582 grasps succeeded (99.1 %, 95 %
+interval 98.0 to 99.6 %).**
+
+**Text to mask.** OWLv2 finds the object and SAM 2.1 outlines it, about 13 s per command on an
+i5-7300HQ.
+
+| Prompt | Correct object | 95 % interval | Mask IoU |
+| --- | --- | --- | --- |
+| category, "mug" | 548/582 (94.2 %) | 92.0 to 95.8 % | 0.95 |
+| description, "yellow mug" | 542/582 (93.1 %) | 90.8 to 94.9 % | 0.95 |
+
+Known weakness: only 52 % of prompts for objects that are not in the scene are refused. The others
+return a look-alike, such as the hammer for "screwdriver".
 
 ## Development
 
