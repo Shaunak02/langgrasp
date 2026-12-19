@@ -1,0 +1,4 @@
+# Language model for requests that do not name the object, such as "something to drink from".
+# Pinned to a commit. Needs about 4 GB of memory.
+model: LiquidAI/LFM3-VL-2B
+revision: f0d0e1df7bbbfad5bee7ea013f07ab1e9045645e

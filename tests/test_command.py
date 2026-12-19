@@ -1,6 +1,7 @@
 import pytest
 
-from langgrasp.language.command import parse_command
+from langgrasp.language.command import names_no_object, parse_command
+from langgrasp.language.reasoning import parse_names
 
 
 @pytest.mark.parametrize(
@@ -25,3 +26,32 @@ def test_parse_command(command: str, expected: str) -> None:
 def test_empty_command_is_rejected() -> None:
     with pytest.raises(ValueError, match="empty"):
         parse_command("  ")
+
+
+@pytest.mark.parametrize(
+    ("request_text", "expected"),
+    [
+        ("something to drink from", True),
+        ("the thing with caffeine in it", True),
+        ("the animal that died out millions of years ago", True),
+        ("mug", False),
+        ("screwdriver with a blue handle", False),
+        ("toolbox", False),
+    ],
+)
+def test_names_no_object(request_text: str, expected: bool) -> None:
+    assert names_no_object(request_text) is expected
+
+
+@pytest.mark.parametrize(
+    ("answer", "expected"),
+    [
+        ("cup, glass, bottle", ["cup", "glass", "bottle"]),
+        (" **Mug**, mug, cup.\nBecause tea is hot", ["mug", "cup"]),
+        ("a, b, c, d", ["a", "b", "c"]),
+        ("", []),
+        (" , ", []),
+    ],
+)
+def test_parse_names(answer: str, expected: list[str]) -> None:
+    assert parse_names(answer) == expected

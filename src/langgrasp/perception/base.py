@@ -57,10 +57,21 @@ class TextSegmenter:
 
     def find(self, rgb: Image, prompts: list[str], region: Box | None) -> list[Segment | None]:
         """Best match for each prompt, or None if the detector is not confident enough."""
-        best = self.best(rgb, prompts, region)
-        confident = [d for d in best if d is not None and d.score >= self.threshold]
+        return self.find_any(rgb, [[prompt] for prompt in prompts], region)
+
+    def find_any(
+        self, rgb: Image, queries: list[list[str]], region: Box | None
+    ) -> list[Segment | None]:
+        """Like find, but with alternative prompts per query: the first confident one is used."""
+        prompts = list(dict.fromkeys(prompt for query in queries for prompt in query))
+        found = dict(zip(prompts, self.best(rgb, prompts, region), strict=True))
+        best = [
+            next((d for p in query if (d := found[p]) and d.score >= self.threshold), None)
+            for query in queries
+        ]
+        confident = list(dict.fromkeys(d for d in best if d is not None))
         masks = dict(zip(confident, self.segmenter.segment(rgb, confident), strict=True))
-        return [Segment(masks[d], d) if d is not None and d in masks else None for d in best]
+        return [None if d is None else Segment(masks[d], d) for d in best]
 
 
 def _centred_in(box: Box, region: Box | None) -> bool:

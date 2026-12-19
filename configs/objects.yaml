@@ -2,19 +2,35 @@
 # scale: many scans are wider than the 80 mm gripper opening and are shrunk to fit.
 # mass: rough real-world value in kg; the source files assume solid objects.
 # category and description are the two prompts used to evaluate perception.
+# indirect: requests that do not name the object. Each fits only one category of this list.
 # A scene contains at most one object per category, so a category name is unambiguous.
-- {name: yellow_mug, category: mug, description: yellow mug, model: Room_Essentials_Mug_White_Yellow, scale: 0.65, mass: 0.20}
-- {name: green_mug, category: mug, description: green mug, model: Cole_Hardware_Mug_Classic_Blue, scale: 0.55, mass: 0.20}
-- {name: bowl, category: bowl, description: small yellow bowl, model: Cole_Hardware_Bowl_Scirocco_YellowBlue, scale: 0.60, mass: 0.15}
-- {name: hammer, category: hammer, description: black rubber mallet, model: Cole_Hardware_Hammer_Black, scale: 0.85, mass: 0.35}
-- {name: screwdriver, category: screwdriver, description: screwdriver with a blue handle, model: Craftsman_Grip_Screwdriver_Phillips_Cushion, scale: 1.0, mass: 0.12}
-- {name: scissors, category: scissors, description: pair of red scissors, model: Diamond_Visions_Scissors_Red, scale: 1.0, mass: 0.08}
-- {name: flashlight, category: flashlight, description: red and black flashlight, model: HeavyDuty_Flashlight, scale: 0.75, mass: 0.25}
-- {name: can_opener, category: can opener, description: black can opener, model: OXO_Soft_Works_Can_Opener_SnapLock, scale: 0.90, mass: 0.20}
-- {name: coffee_jar, category: coffee jar, description: jar of instant coffee, model: Nescafe_Tasters_Choice_Instant_Coffee_Decaf_House_Blend_Light_7_oz, scale: 0.75, mass: 0.25}
-- {name: pill_bottle, category: pill bottle, description: white medicine bottle, model: JarroDophilusFOS_Value_Size, scale: 1.0, mass: 0.15}
-- {name: tape, category: roll of tape, description: silver duct tape, model: Shurtape_Gaffers_Tape_Silver_2_x_60_yd, scale: 0.45, mass: 0.10}
-- {name: toy_truck, category: toy truck, description: red toy fire truck, model: FIRE_TRUCK, scale: 0.90, mass: 0.20}
-- {name: toy_rhino, category: toy rhino, description: grey rhinoceros figurine, model: Schleich_African_Black_Rhino, scale: 1.0, mass: 0.15}
-- {name: toy_lion, category: toy lion, description: lion figurine, model: Schleich_Lion_Action_Figure, scale: 1.0, mass: 0.10}
-- {name: toy_dinosaur, category: toy dinosaur, description: triceratops figurine, model: Dino_5, scale: 0.75, mass: 0.15}
+- {name: yellow_mug, category: mug, description: yellow mug, model: Room_Essentials_Mug_White_Yellow, scale: 0.65, mass: 0.20,
+   indirect: ["something to drink from", "something to pour hot tea into"]}
+- {name: green_mug, category: mug, description: green mug, model: Cole_Hardware_Mug_Classic_Blue, scale: 0.55, mass: 0.20,
+   indirect: ["something to drink from", "something to pour hot tea into"]}
+- {name: bowl, category: bowl, description: small yellow bowl, model: Cole_Hardware_Bowl_Scirocco_YellowBlue, scale: 0.60, mass: 0.15,
+   indirect: ["something to eat cereal from", "something to serve soup in"]}
+- {name: hammer, category: hammer, description: black rubber mallet, model: Cole_Hardware_Hammer_Black, scale: 0.85, mass: 0.35,
+   indirect: ["something to drive a nail into the wall", "something to knock two wooden boards together"]}
+- {name: screwdriver, category: screwdriver, description: screwdriver with a blue handle, model: Craftsman_Grip_Screwdriver_Phillips_Cushion, scale: 1.0, mass: 0.12,
+   indirect: ["something to tighten a loose screw", "something to take the screws out of a battery cover"]}
+- {name: scissors, category: scissors, description: pair of red scissors, model: Diamond_Visions_Scissors_Red, scale: 1.0, mass: 0.08,
+   indirect: ["something to cut paper with", "something to trim a thread"]}
+- {name: flashlight, category: flashlight, description: red and black flashlight, model: HeavyDuty_Flashlight, scale: 0.75, mass: 0.25,
+   indirect: ["something to see in the dark", "something to use during a power cut"]}
+- {name: can_opener, category: can opener, description: black can opener, model: OXO_Soft_Works_Can_Opener_SnapLock, scale: 0.90, mass: 0.20,
+   indirect: ["something to open a tin of beans", "something to take the lid off a tin of tomatoes"]}
+- {name: coffee_jar, category: coffee jar, description: jar of instant coffee, model: Nescafe_Tasters_Choice_Instant_Coffee_Decaf_House_Blend_Light_7_oz, scale: 0.75, mass: 0.25,
+   indirect: ["something to wake me up in the morning", "the thing with caffeine in it"]}
+- {name: pill_bottle, category: pill bottle, description: white medicine bottle, model: JarroDophilusFOS_Value_Size, scale: 1.0, mass: 0.15,
+   indirect: ["something to take for my health", "my daily supplements"]}
+- {name: tape, category: roll of tape, description: silver duct tape, model: Shurtape_Gaffers_Tape_Silver_2_x_60_yd, scale: 0.45, mass: 0.10,
+   indirect: ["something to seal a cardboard box", "something sticky to wrap a parcel"]}
+- {name: toy_truck, category: toy truck, description: red toy fire truck, model: FIRE_TRUCK, scale: 0.90, mass: 0.20,
+   indirect: ["the toy with wheels", "the vehicle that is sent when a house burns"]}
+- {name: toy_rhino, category: toy rhino, description: grey rhinoceros figurine, model: Schleich_African_Black_Rhino, scale: 1.0, mass: 0.15,
+   indirect: ["the big safari animal that is not a cat", "the heavy African animal that poachers hunt for its horn"]}
+- {name: toy_lion, category: toy lion, description: lion figurine, model: Schleich_Lion_Action_Figure, scale: 1.0, mass: 0.10,
+   indirect: ["the king of the jungle", "the big cat with a mane"]}
+- {name: toy_dinosaur, category: toy dinosaur, description: triceratops figurine, model: Dino_5, scale: 0.75, mass: 0.15,
+   indirect: ["the animal that died out millions of years ago", "the prehistoric creature"]}

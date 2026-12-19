@@ -22,6 +22,7 @@ class ObjectConfig(_Config):
     name: str
     category: str
     description: str
+    indirect: tuple[str, ...] = Field(min_length=1)
     model: str
     scale: float = Field(gt=0)
     mass: float = Field(gt=0)
@@ -109,3 +110,7 @@ def load_perception_config(
     path: Path = DEFAULT_CONFIG_DIR / "perception.yaml",
 ) -> PerceptionConfig:
     return PerceptionConfig.model_validate(_read_yaml(path))
+
+
+def load_language_config(path: Path = DEFAULT_CONFIG_DIR / "language.yaml") -> ModelConfig:
+    return ModelConfig.model_validate(_read_yaml(path))

@@ -79,13 +79,14 @@ files = ["src", "tests", "assets"]
 
 # Optional dependencies: treated as untyped whether or not they are installed.
 [[tool.mypy.overrides]]
-module = ["torch.*", "transformers.*"]
+module = ["torch.*", "transformers.*", "huggingface_hub.*"]
 follow_imports = "skip"
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
-module = ["langgrasp.perception.models"]
+module = ["langgrasp.perception.models", "langgrasp.language.models"]
 disallow_untyped_decorators = false
+disallow_subclassing_any = false
 
 [[tool.mypy.overrides]]
 module = ["mujoco.*", "imageio_ffmpeg.*", "scipy.*"]

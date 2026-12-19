@@ -48,8 +48,9 @@ class Owlv2Detector:
     def detect(self, rgb: Image, prompts: list[str]) -> list[list[Detection]]:
         # The image is encoded once, so additional prompts cost almost nothing.
         texts = [f"a photo of a {prompt}" for prompt in prompts]
-        inputs = self._processor(text=[texts], images=rgb, return_tensors="pt").to(_device())
-        outputs = self._model(**inputs)
+        # The text encoder reads at most 16 tokens, longer prompts are cut off.
+        inputs = self._processor(text=[texts], images=rgb, return_tensors="pt", truncation=True)
+        outputs = self._model(**inputs.to(_device()))
         result = self._processor.post_process_grounded_object_detection(
             outputs, threshold=0.0, target_sizes=[rgb.shape[:2]]
         )[0]

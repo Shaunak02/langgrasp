@@ -14,18 +14,23 @@ from typing import Any
 
 import numpy as np
 
-from langgrasp.config import GraspConfig, PerceptionConfig, SceneConfig
+from langgrasp.config import GraspConfig, ModelConfig, PerceptionConfig, SceneConfig
 from langgrasp.eval.grasping import oracle_grasps
 from langgrasp.eval.metrics import wilson_interval
 from langgrasp.eval.perception import mask_iou, match_object
 from langgrasp.grasp.controller import GraspController, Outcome
 from langgrasp.language.command import parse_command
+from langgrasp.language.reasoning import Reasoner
 from langgrasp.perception.base import Mask, TextSegmenter
 from langgrasp.pipeline import grasps_from_camera
 from langgrasp.sim.camera import observe, workspace_region
 from langgrasp.sim.scene import build_scene
 
 TEMPLATES = ("pick up the {}", "grab the {}", "hand me the {}, please", "could you get the {}?")
+
+
+# "indirect" uses the names from the language model, "indirect_rules" the same commands without it.
+KINDS = ("category", "description", "indirect", "indirect_rules")
 
 
 class Result(StrEnum):
@@ -40,8 +45,9 @@ class Result(StrEnum):
 @dataclass(frozen=True)
 class Task:
     command: str
-    kind: str  # "category" or "description"
+    kind: str  # one of KINDS
     target: str
+    prompts: tuple[str, ...]  # alternative names for the detector
 
 
 @dataclass(frozen=True)
@@ -50,6 +56,7 @@ class Episode:
     command: str
     kind: str
     target: str
+    prompts: tuple[str, ...]
     result: Result
     outcome: Outcome | None = None  # of the grasp, None if it was not attempted
     selected: str | None = None
@@ -57,15 +64,31 @@ class Episode:
     iou: float | None = None
 
 
-def make_tasks(seed: int, config: SceneConfig) -> list[Task]:
-    """Two commands for every object of a scene, with varying wording."""
+def name_requests(reasoner: Reasoner, config: SceneConfig) -> dict[str, list[str]]:
+    """Object names for every indirect request of the object list."""
+    requests = dict.fromkeys(request for obj in config.objects for request in obj.indirect)
+    return {request: reasoner.name_objects(parse_command(request)) for request in requests}
+
+
+def make_tasks(seed: int, config: SceneConfig, names: dict[str, list[str]]) -> list[Task]:
+    """Commands for every object of a scene, with varying wording.
+
+    names holds the answers of the language model. Requests without an answer are left out.
+    """
     scene = build_scene(seed, config)
     rng = np.random.default_rng(seed)
-    return [
-        Task(str(rng.choice(TEMPLATES)).format(phrase), kind, obj.name)
-        for obj in scene.objects
-        for kind, phrase in (("category", obj.category), ("description", obj.description))
-    ]
+    tasks = []
+    for obj in scene.objects:
+        for kind, phrase in (("category", obj.category), ("description", obj.description)):
+            command = str(rng.choice(TEMPLATES)).format(phrase)
+            tasks.append(Task(command, kind, obj.name, (parse_command(command),)))
+    for obj in scene.objects:
+        request = str(rng.choice(obj.indirect))
+        if request in names:
+            command = f"hand me {request}"
+            tasks.append(Task(command, "indirect", obj.name, tuple(names[request])))
+            tasks.append(Task(command, "indirect_rules", obj.name, (parse_command(command),)))
+    return tasks
 
 
 def run_pipeline(
@@ -73,17 +96,18 @@ def run_pipeline(
     seeds: range,
     scene_config: SceneConfig,
     grasp_config: GraspConfig,
+    names: dict[str, list[str]],
     workers: int = 2,
 ) -> Iterator[list[Episode]]:
     """Yield the episodes of each scene. Grasps run in worker processes next to the models."""
     with ProcessPoolExecutor(workers) as pool:
         pending: list[Future[list[Episode]]] = []
         for seed in seeds:
-            tasks = make_tasks(seed, scene_config)
+            tasks = make_tasks(seed, scene_config, names)
             scene = build_scene(seed, scene_config)
-            segments = model.find(
+            segments = model.find_any(
                 observe(scene)[0].rgb,
-                [parse_command(task.command) for task in tasks],
+                [list(task.prompts) for task in tasks],
                 workspace_region(scene),
             )
             found = [None if s is None else (s.mask, s.detection.score) for s in segments]
@@ -107,8 +131,17 @@ def grasp_scene(
     initial = copy.copy(scene.data)
     controller = GraspController(grasp_config)
 
+    known: dict[tuple[str, Result, bytes], Outcome] = {}
+
     def attempt(target: str, stage: Result, mask: Mask) -> Outcome:
         """Grasp with ground truth for everything before the given stage."""
+        # Different commands often give the same mask, and then the same deterministic grasp.
+        key = (target, stage, mask.tobytes() if stage == Result.MASK else b"")
+        if key not in known:
+            known[key] = simulate(target, stage, mask)
+        return known[key]
+
+    def simulate(target: str, stage: Result, mask: Mask) -> Outcome:
         scene.data = copy.copy(initial)
         obj = scene.find(target)
         if stage == Result.GRASP:
@@ -120,7 +153,7 @@ def grasp_scene(
 
     episodes = []
     for task, segment in zip(tasks, found, strict=True):
-        start = (seed, task.command, task.kind, task.target)
+        start = (seed, task.command, task.kind, task.target, task.prompts)
         if segment is None:
             episodes.append(Episode(*start, Result.NOT_FOUND))
             continue
@@ -166,13 +199,15 @@ def to_json(
     scene_config: SceneConfig,
     grasp_config: GraspConfig,
     perception_config: PerceptionConfig,
+    language_config: ModelConfig | None,
 ) -> dict[str, Any]:
-    kinds = sorted({e.kind for e in episodes})
+    kinds = [kind for kind in KINDS if any(e.kind == kind for e in episodes)]
     return {
         "seeds": [seeds.start, seeds.stop - 1],
         "scene_config": scene_config.model_dump(mode="json"),
         "grasp_config": grasp_config.model_dump(mode="json"),
         "perception_config": perception_config.model_dump(mode="json"),
+        "language_config": language_config.model_dump(mode="json") if language_config else None,
         "by_kind": {kind: summarize([e for e in episodes if e.kind == kind]) for kind in kinds},
         "episodes": [asdict(e) for e in episodes],
     }

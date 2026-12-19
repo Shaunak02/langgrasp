@@ -46,6 +46,19 @@ def test_find_keeps_prompt_order_and_applies_threshold() -> None:
         assert np.array_equal(segment.mask, rectangle(0, 0, 4, 4))
 
 
+def test_first_confident_name_is_used() -> None:
+    weak, good, best = (
+        Detection((1.0, 1.0, 5.0, 5.0), 0.05),
+        Detection((6.0, 6.0, 9.0, 9.0), 0.3),
+        Detection((10.0, 10.0, 15.0, 15.0), 0.6),
+    )
+    detector = FakeDetector({"cup": weak, "mug": good, "bowl": best})
+    model = TextSegmenter(detector, BoxSegmenter(), threshold=0.2)
+    queries = [["cup", "mug", "bowl"], ["cup"], [], ["mug"]]
+    result = model.find_any(np.zeros((20, 20, 3), np.uint8), queries, None)
+    assert [s and s.detection for s in result] == [good, None, None, good]
+
+
 def test_boxes_outside_the_region_are_ignored() -> None:
     class TwoBoxes:
         def detect(self, rgb: Image, prompts: list[str]) -> list[list[Detection]]:
