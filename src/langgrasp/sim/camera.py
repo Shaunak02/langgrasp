@@ -10,6 +10,9 @@ from PIL import Image
 
 from langgrasp.sim.scene import CAMERA, Scene
 
+REGION_MARGIN = 0.05
+REGION_HEIGHT = 0.10  # above the centre of the tallest object
+
 
 @dataclass(frozen=True)
 class Observation:
@@ -58,6 +61,23 @@ def camera_to_world(scene: Scene) -> NDArray[np.float64]:
     transform[:3, :3] = camera.xmat.reshape(3, 3) * [1.0, -1.0, -1.0]
     transform[:3, 3] = camera.xpos
     return transform
+
+
+def workspace_region(scene: Scene) -> tuple[float, float, float, float]:
+    """Image area (left, top, right, bottom) that can contain the centre of an object."""
+    config = scene.config
+    corners = np.array(
+        [
+            [x, y, z, 1.0]
+            for x in (config.workspace_x[0] - REGION_MARGIN, config.workspace_x[1] + REGION_MARGIN)
+            for y in (config.workspace_y[0] - REGION_MARGIN, config.workspace_y[1] + REGION_MARGIN)
+            for z in (0.0, REGION_HEIGHT)
+        ]
+    )
+    camera = (np.linalg.inv(camera_to_world(scene)) @ corners.T)[:3]
+    u, v, depth = intrinsics(scene) @ camera
+    u, v = u / depth, v / depth
+    return float(u.min()), float(v.min()), float(u.max()), float(v.max())
 
 
 def save_images(

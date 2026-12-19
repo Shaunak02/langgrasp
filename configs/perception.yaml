@@ -1,0 +1,8 @@
+detector:
+  type: owlv2
+  model: google/owlv2-base-patch16-ensemble
+  revision: cfd3195ba4ea9592eec887ded089f4c08eff231d
+  threshold: 0.1
+segmenter:
+  model: facebook/sam2.1-hiera-tiny
+  revision: de431c4043854a71d8101e17995dfe596bf101a5

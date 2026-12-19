@@ -2,18 +2,25 @@
 
 import json
 from pathlib import Path
-from typing import Annotated, NoReturn
+from typing import Annotated, Any
 
 import typer
 
 from langgrasp import __version__
-from langgrasp.config import DEFAULT_CONFIG_DIR, load_grasp_config, load_scene_config
+from langgrasp.config import (
+    DEFAULT_CONFIG_DIR,
+    load_grasp_config,
+    load_perception_config,
+    load_scene_config,
+)
 
 app = typer.Typer(
     help="Language-guided robot grasping in simulation.",
     no_args_is_help=True,
     add_completion=False,
 )
+benchmark_app = typer.Typer(help="Evaluate parts of the pipeline over many scenes.")
+app.add_typer(benchmark_app, name="benchmark", no_args_is_help=True)
 
 
 def _print_version(value: bool) -> None:
@@ -34,12 +41,20 @@ def main(
     pass
 
 
-def _not_implemented(command: str) -> NoReturn:
-    typer.echo(f"langgrasp {command}: not implemented yet", err=True)
-    raise typer.Exit(code=1)
-
-
 ConfigDir = Annotated[Path, typer.Option("--configs", help="Folder with the YAML files.")]
+
+
+PerceptionFile = Annotated[
+    Path | None, typer.Option("--perception", help="Perception YAML, default: perception.yaml.")
+]
+
+
+def _load_text_segmenter(config: Path) -> Any:
+    try:
+        from langgrasp.perception.models import load_text_segmenter
+    except ImportError as error:
+        raise typer.BadParameter("run first: uv sync --extra perception") from error
+    return load_text_segmenter(load_perception_config(config))
 
 
 @app.command()
@@ -62,9 +77,27 @@ def scene(
 
 
 @app.command()
-def perceive() -> None:
+def perceive(
+    prompt: Annotated[str, typer.Option(help="What to look for, for example 'green mug'.")],
+    seed: Annotated[int, typer.Option("--scene", help="Scene number.")] = 0,
+    out: Annotated[Path, typer.Option(help="Image to write.")] = Path("outputs/perceive.png"),
+    perception: PerceptionFile = None,
+    configs: ConfigDir = DEFAULT_CONFIG_DIR,
+) -> None:
     """Find the object described by a text prompt in a rendered scene."""
-    _not_implemented("perceive")
+    from langgrasp.perception.draw import save_overlay
+    from langgrasp.sim.camera import observe, workspace_region
+    from langgrasp.sim.scene import build_scene
+
+    model = _load_text_segmenter(perception or configs / "perception.yaml")
+    generated = build_scene(seed, load_scene_config(configs / "scene.yaml"))
+    observation, _ = observe(generated)
+    segment = model.find(observation.rgb, [prompt], workspace_region(generated))[0]
+    if segment is None:
+        typer.echo(f"no {prompt!r} found")
+        raise typer.Exit(code=1)
+    save_overlay(observation.rgb, segment, prompt, out)
+    typer.echo(f"score {segment.detection.score:.2f}, {segment.mask.sum()} pixels, image in {out}")
 
 
 @app.command()
@@ -98,15 +131,15 @@ def run(
     raise typer.Exit(code=0 if outcome == Outcome.SUCCESS else 1)
 
 
-@app.command()
-def benchmark(
+@benchmark_app.command("oracle")
+def benchmark_oracle(
     scenes: Annotated[int, typer.Option(min=1, help="Number of scenes.")] = 100,
     first_seed: Annotated[int, typer.Option(help="Number of the first scene.")] = 0,
     out: Annotated[Path, typer.Option(help="Result file.")] = Path("outputs/oracle.json"),
     workers: Annotated[int | None, typer.Option(help="Processes, default: all cores.")] = None,
     configs: ConfigDir = DEFAULT_CONFIG_DIR,
 ) -> None:
-    """Grasp every object of many scenes with ground-truth geometry (oracle)."""
+    """Grasp every object of many scenes with ground-truth geometry."""
     from langgrasp.eval.oracle import format_table, run_oracle, to_json
 
     scene_config = load_scene_config(configs / "scene.yaml")
@@ -118,7 +151,41 @@ def benchmark(
     ) as results:
         for scene_episodes in results:
             episodes += scene_episodes
-    out.parent.mkdir(parents=True, exist_ok=True)
-    result = to_json(episodes, seeds, scene_config, grasp_config)
-    out.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
+    _write_json(to_json(episodes, seeds, scene_config, grasp_config), out)
     typer.echo(format_table(episodes))
+
+
+@benchmark_app.command("perception")
+def benchmark_perception(
+    scenes: Annotated[int, typer.Option(min=1, help="Number of scenes.")] = 100,
+    first_seed: Annotated[int, typer.Option(help="Number of the first scene.")] = 0,
+    absent: Annotated[
+        int | None, typer.Option(help="Prompts for missing objects per scene, default: all.")
+    ] = None,
+    out: Annotated[Path, typer.Option(help="Result file.")] = Path("outputs/perception.json"),
+    perception: PerceptionFile = None,
+    configs: ConfigDir = DEFAULT_CONFIG_DIR,
+) -> None:
+    """Compare predicted masks with the true masks for every object of many scenes."""
+    from langgrasp.eval.perception import format_table, measure_latency, run_perception, to_json
+
+    path = perception or configs / "perception.yaml"
+    config = load_perception_config(path)
+    scene_config = load_scene_config(configs / "scene.yaml")
+    model = _load_text_segmenter(path)
+    seeds = range(first_seed, first_seed + scenes)
+    queries = []
+    with typer.progressbar(
+        run_perception(model, seeds, scene_config, absent), length=scenes, label="scenes"
+    ) as results:
+        for scene_queries in results:
+            queries += scene_queries
+    latency = measure_latency(model, seeds, scene_config)
+    _write_json(to_json(queries, seeds, config, latency), out)
+    typer.echo(format_table(queries, config.detector.threshold))
+    typer.echo(f"one prompt: {latency}")
+
+
+def _write_json(result: dict[str, Any], path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")

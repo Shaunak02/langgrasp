@@ -2,7 +2,7 @@
 
 import os
 from pathlib import Path
-from typing import Any, Self
+from typing import Any, Literal, Self
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, model_validator
@@ -21,6 +21,7 @@ class _Config(BaseModel):
 class ObjectConfig(_Config):
     name: str
     category: str
+    description: str
     model: str
     scale: float = Field(gt=0)
     mass: float = Field(gt=0)
@@ -71,6 +72,23 @@ class GraspConfig(_Config):
         return self
 
 
+class ModelConfig(_Config):
+    """A model on Hugging Face, pinned to a commit."""
+
+    model: str
+    revision: str
+
+
+class DetectorConfig(ModelConfig):
+    type: Literal["owlv2", "grounding_dino"]
+    threshold: float = Field(ge=0, le=1)
+
+
+class PerceptionConfig(_Config):
+    detector: DetectorConfig
+    segmenter: ModelConfig
+
+
 def _read_yaml(path: Path) -> Any:
     with path.open(encoding="utf-8") as file:
         return yaml.safe_load(file)
@@ -84,3 +102,9 @@ def load_scene_config(path: Path = DEFAULT_CONFIG_DIR / "scene.yaml") -> SceneCo
 
 def load_grasp_config(path: Path = DEFAULT_CONFIG_DIR / "grasp.yaml") -> GraspConfig:
     return GraspConfig.model_validate(_read_yaml(path))
+
+
+def load_perception_config(
+    path: Path = DEFAULT_CONFIG_DIR / "perception.yaml",
+) -> PerceptionConfig:
+    return PerceptionConfig.model_validate(_read_yaml(path))

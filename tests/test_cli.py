@@ -23,12 +23,6 @@ def test_help_lists_commands() -> None:
         assert command in result.output
 
 
-def test_unimplemented_command_fails() -> None:
-    result = runner.invoke(app, ["perceive"])
-    assert result.exit_code == 1
-    assert "not implemented" in result.output
-
-
 @pytest.mark.needs_assets
 def test_run_rejects_object_that_is_not_in_the_scene() -> None:
     result = runner.invoke(app, ["run", "--scene", "0", "--object", "piano"])
@@ -36,9 +30,11 @@ def test_run_rejects_object_that_is_not_in_the_scene() -> None:
 
 
 @pytest.mark.needs_assets
-def test_benchmark_writes_results(tmp_path: Path) -> None:
+def test_oracle_benchmark_writes_results(tmp_path: Path) -> None:
     out = tmp_path / "result.json"
-    result = runner.invoke(app, ["benchmark", "--scenes", "1", "--workers", "1", "--out", str(out)])
+    result = runner.invoke(
+        app, ["benchmark", "oracle", "--scenes", "1", "--workers", "1", "--out", str(out)]
+    )
     assert result.exit_code == 0, result.output
     data = json.loads(out.read_text())
     assert data["overall"]["episodes"] == len(data["episodes"]) > 0
