@@ -13,3 +13,4 @@ camera:
   fovy_deg: 38.0
   width: 640
   height: 480
+  depth_noise: 0.0015           # standard deviation in m at 1 m distance, grows with distance^2

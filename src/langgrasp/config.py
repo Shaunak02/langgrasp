@@ -33,6 +33,7 @@ class CameraConfig(_Config):
     fovy_deg: float = Field(gt=0, lt=180)
     width: int = Field(gt=0)
     height: int = Field(gt=0)
+    depth_noise: float = Field(ge=0)
 
 
 class SceneConfig(_Config):

@@ -17,6 +17,7 @@ dependencies = [
   "mink>=1.4",
   "mujoco>=4.2",
   "numpy>=2.5",
+  "opencv-python-headless>=5.1",
   "pillow>=13.0",
   "pydantic>=2.14",
   "pyyaml>=6.0",
@@ -25,7 +26,6 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-geometry = ["open3d>=0.20", "opencv-python-headless>=5.1"]
 perception = ["torch>=2.16", "torchvision>=0.29", "transformers>=5.27"]
 viz = ["imageio-ffmpeg>=0.6", "rerun-sdk>=0.47"]
 

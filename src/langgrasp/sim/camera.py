@@ -34,7 +34,7 @@ def observe(scene: Scene) -> tuple[Observation, dict[str, NDArray[np.bool_]]]:
         renderer.update_scene(scene.data, camera=CAMERA)
         rgb = renderer.render().copy()
         renderer.enable_depth_rendering()
-        depth = renderer.render().copy()
+        depth = _add_noise(renderer.render(), camera.depth_noise, scene.seed)
         renderer.disable_depth_rendering()
         renderer.enable_segmentation_rendering()
         segmentation = renderer.render().copy()
@@ -44,6 +44,12 @@ def observe(scene: Scene) -> tuple[Observation, dict[str, NDArray[np.bool_]]]:
     masks = {obj.name: body == scene.model.body(obj.name).id for obj in scene.objects}
     observation = Observation(rgb, depth, intrinsics(scene), camera_to_world(scene))
     return observation, masks
+
+
+def _add_noise(depth: NDArray[np.float32], at_one_metre: float, seed: int) -> NDArray[np.float32]:
+    """Independent noise per pixel. For stereo cameras the error grows with the squared distance."""
+    noise = np.random.default_rng(seed).standard_normal(depth.shape, dtype=np.float32)
+    return np.asarray(depth + at_one_metre * depth**2 * noise, dtype=np.float32)
 
 
 def intrinsics(scene: Scene) -> NDArray[np.float64]:

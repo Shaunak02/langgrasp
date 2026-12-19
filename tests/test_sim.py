@@ -3,7 +3,7 @@ import pytest
 from gl import require_gl
 
 from langgrasp.config import GraspConfig, SceneConfig
-from langgrasp.eval.oracle import oracle_grasps
+from langgrasp.eval.grasping import oracle_grasps, run_scene
 from langgrasp.grasp.controller import GraspController, Outcome
 from langgrasp.grasp.ik import ArmIK, Unreachable
 from langgrasp.sim.camera import observe
@@ -75,3 +75,14 @@ def test_oracle_lifts_mug(scene_config: SceneConfig, grasp_config: GraspConfig) 
 def test_no_grasps_is_reported(scene: Scene, grasp_config: GraspConfig) -> None:
     outcome = GraspController(grasp_config).execute(scene, scene.objects[0], [])
     assert outcome == Outcome.NO_GRASP
+
+
+def test_depth_image_gives_accurate_poses_and_grasps(
+    scene_config: SceneConfig, grasp_config: GraspConfig
+) -> None:
+    require_gl()
+    episodes = run_scene(1001, scene_config, grasp_config, "depth")
+    errors = [e.position_error_mm for e in episodes if e.position_error_mm is not None]
+    assert len(errors) == len(episodes)
+    assert np.median(errors) < 10
+    assert sum(e.outcome == Outcome.SUCCESS for e in episodes) >= len(episodes) - 1

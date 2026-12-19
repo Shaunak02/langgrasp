@@ -55,6 +55,8 @@ def plan_grasps(
     The best grasp is narrow, near the centre, and closes on vertical, parallel surfaces. Slanted
     surfaces are bad because the squeezed object slides out of the hand.
     """
+    if not len(target):
+        return []
     centre = target[:, :2].mean(axis=0)
     # The gripper is symmetric, so half a turn is enough.
     candidates = (

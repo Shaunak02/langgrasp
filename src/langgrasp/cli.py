@@ -2,13 +2,14 @@
 
 import json
 from pathlib import Path
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 import typer
 
 from langgrasp import __version__
 from langgrasp.config import (
     DEFAULT_CONFIG_DIR,
+    SceneConfig,
     load_grasp_config,
     load_perception_config,
     load_scene_config,
@@ -44,6 +45,10 @@ def main(
 ConfigDir = Annotated[Path, typer.Option("--configs", help="Folder with the YAML files.")]
 
 
+Scenes = Annotated[int, typer.Option(min=1, help="Number of scenes.")]
+FirstSeed = Annotated[int, typer.Option(help="Number of the first scene.")]
+ResultFile = Annotated[Path, typer.Option(help="Result file.")]
+Workers = Annotated[int | None, typer.Option(help="Processes, default: all cores.")]
 PerceptionFile = Annotated[
     Path | None, typer.Option("--perception", help="Perception YAML, default: perception.yaml.")
 ]
@@ -108,7 +113,7 @@ def run(
     configs: ConfigDir = DEFAULT_CONFIG_DIR,
 ) -> None:
     """Grasp one object, using its ground-truth geometry."""
-    from langgrasp.eval.oracle import oracle_grasps
+    from langgrasp.eval.grasping import oracle_grasps
     from langgrasp.grasp.controller import GraspController, Outcome
     from langgrasp.sim.scene import build_scene
     from langgrasp.sim.video import record
@@ -133,36 +138,69 @@ def run(
 
 @benchmark_app.command("oracle")
 def benchmark_oracle(
-    scenes: Annotated[int, typer.Option(min=1, help="Number of scenes.")] = 100,
-    first_seed: Annotated[int, typer.Option(help="Number of the first scene.")] = 0,
-    out: Annotated[Path, typer.Option(help="Result file.")] = Path("outputs/oracle.json"),
-    workers: Annotated[int | None, typer.Option(help="Processes, default: all cores.")] = None,
+    scenes: Scenes = 100,
+    first_seed: FirstSeed = 0,
+    out: ResultFile = Path("outputs/oracle.json"),
+    workers: Workers = None,
     configs: ConfigDir = DEFAULT_CONFIG_DIR,
 ) -> None:
     """Grasp every object of many scenes with ground-truth geometry."""
-    from langgrasp.eval.oracle import format_table, run_oracle, to_json
-
     scene_config = load_scene_config(configs / "scene.yaml")
+    _grasping("truth", range(first_seed, first_seed + scenes), scene_config, out, workers, configs)
+
+
+@benchmark_app.command("geometry")
+def benchmark_geometry(
+    scenes: Scenes = 100,
+    first_seed: FirstSeed = 0,
+    out: ResultFile = Path("outputs/geometry.json"),
+    noise: Annotated[
+        float | None, typer.Option(min=0, help="Depth noise at 1 m, default: from scene.yaml.")
+    ] = None,
+    workers: Workers = None,
+    configs: ConfigDir = DEFAULT_CONFIG_DIR,
+) -> None:
+    """Estimate poses and grasp from the depth image, with true object masks."""
+    scene_config = load_scene_config(configs / "scene.yaml")
+    if noise is not None:
+        camera = scene_config.camera.model_copy(update={"depth_noise": noise})
+        scene_config = scene_config.model_copy(update={"camera": camera})
+    _grasping("depth", range(first_seed, first_seed + scenes), scene_config, out, workers, configs)
+
+
+def _grasping(
+    source: Literal["truth", "depth"],
+    seeds: range,
+    scene_config: SceneConfig,
+    out: Path,
+    workers: int | None,
+    configs: Path,
+) -> None:
+    from langgrasp.eval.grasping import format_error_table, format_table, run_grasping, to_json
+
     grasp_config = load_grasp_config(configs / "grasp.yaml")
-    seeds = range(first_seed, first_seed + scenes)
     episodes = []
     with typer.progressbar(
-        run_oracle(seeds, scene_config, grasp_config, workers), length=scenes, label="scenes"
+        run_grasping(seeds, scene_config, grasp_config, source, workers),
+        length=len(seeds),
+        label="scenes",
     ) as results:
         for scene_episodes in results:
             episodes += scene_episodes
     _write_json(to_json(episodes, seeds, scene_config, grasp_config), out)
     typer.echo(format_table(episodes))
+    if source == "depth":
+        typer.echo("\n" + format_error_table(episodes))
 
 
 @benchmark_app.command("perception")
 def benchmark_perception(
-    scenes: Annotated[int, typer.Option(min=1, help="Number of scenes.")] = 100,
-    first_seed: Annotated[int, typer.Option(help="Number of the first scene.")] = 0,
+    scenes: Scenes = 100,
+    first_seed: FirstSeed = 0,
     absent: Annotated[
         int | None, typer.Option(help="Prompts for missing objects per scene, default: all.")
     ] = None,
-    out: Annotated[Path, typer.Option(help="Result file.")] = Path("outputs/perception.json"),
+    out: ResultFile = Path("outputs/perception.json"),
     perception: PerceptionFile = None,
     configs: ConfigDir = DEFAULT_CONFIG_DIR,
 ) -> None:
