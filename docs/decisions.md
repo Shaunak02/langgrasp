@@ -83,3 +83,28 @@ Non-obvious choices and the reasons for them, newest last.
 - **Prompts were not tuned.** Each object has a category name and one description written before the
   first run, including the ones that work badly ("coffee jar").
 - **Models are pinned to a commit**, like the meshes, so results can be reproduced.
+
+## 2026-12-19 (M3: mask to 3D grasp)
+
+- **Hidden sides are filled in down to the table.** The camera sees the front and top of an object.
+  Every visible point is copied downwards to the table, because the upper rear edge is visible and
+  objects rarely get narrower below it. On the tuning scenes this raised the grasp success from 159
+  to 173 of 176, mainly for scissors and screwdrivers.
+- **Position is the centre of the smallest enclosing rectangle, not the mean of the points.** The
+  mean is pulled about 10 mm towards the camera, because only that side is visible. The rectangle
+  depends on the outline and has a median error of about 5 mm.
+- **Masks are eroded by one pixel.** Border pixels can belong to the background, and their depth would
+  add points far from the object.
+- **Points are averaged in 4 mm voxels.** About nine pixels fall into one voxel on a horizontal
+  surface, which reduces noise and gives near and far objects a similar point density.
+- **Simulated depth noise is on by default.** Rendered depth is perfect and would make the results look
+  better than they can be. The model is simple: real sensors also have correlated errors, holes and
+  problems with shiny surfaces.
+- **True masks in this benchmark.** It shows what 3D estimation costs on its own: 97.4 % compared with
+  99.1 % for the oracle on the same scenes.
+- **Yaw is reported but not used for grasping.** The planner searches the angle on the points, which
+  also works for objects without a clear long side.
+- **NumPy and OpenCV instead of Open3D.** The point cloud steps are a few lines each, Open3D would add a
+  large dependency for them.
+- **No camera calibration.** Intrinsics and pose are known exactly in the simulation. On a real robot
+  this step would be needed, and its error would add to the position error.

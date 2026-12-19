@@ -34,6 +34,80 @@ Wilson intervals. They treat episodes as independent, although episodes of one s
 
 Reproduce with `uv run langgrasp benchmark oracle --scenes 100 --out benchmarks/results/oracle.json`.
 
+## Geometry: grasping from the depth image
+
+Same 100 scenes as the oracle. The planner gets points computed from the noisy depth image and the true
+object mask, so the only new error source is 3D estimation. Depth noise: 1.5 mm standard deviation
+at 1 m, growing with the squared distance, independent for every pixel.
+
+| Object | Success | Rate | 95 % interval | Failures |
+| --- | --- | --- | --- | --- |
+| bowl | 40/40 | 100.0% | 91.2% to 100.0% | - |
+| can_opener | 32/34 | 94.1% | 80.9% to 98.4% | 2 not_lifted |
+| coffee_jar | 39/41 | 95.1% | 83.9% to 98.7% | 2 not_lifted |
+| flashlight | 40/40 | 100.0% | 91.2% to 100.0% | - |
+| green_mug | 16/16 | 100.0% | 80.6% to 100.0% | - |
+| hammer | 47/47 | 100.0% | 92.4% to 100.0% | - |
+| pill_bottle | 42/44 | 95.5% | 84.9% to 98.7% | 2 not_lifted |
+| scissors | 47/55 | 85.5% | 73.8% to 92.4% | 2 dropped, 6 not_lifted |
+| screwdriver | 40/40 | 100.0% | 91.2% to 100.0% | - |
+| tape | 33/34 | 97.1% | 85.1% to 99.5% | 1 not_lifted |
+| toy_dinosaur | 42/42 | 100.0% | 91.6% to 100.0% | - |
+| toy_lion | 40/40 | 100.0% | 91.2% to 100.0% | - |
+| toy_rhino | 47/47 | 100.0% | 92.4% to 100.0% | - |
+| toy_truck | 38/38 | 100.0% | 90.8% to 100.0% | - |
+| yellow_mug | 24/24 | 100.0% | 86.2% to 100.0% | - |
+| **all** | 567/582 | 97.4% | 95.8% to 98.4% | 2 dropped, 13 not_lifted |
+
+All 15 failed objects were grasped successfully by the oracle. Their position error is about the same as for
+successful grasps (median 4.7 and 4.6 mm), so they are not caused by a wrong position. Eight are
+scissors, which are less than 15 mm high and leave little room for errors in the contact surfaces.
+
+### Pose errors (median / 95th percentile)
+
+Position is the centre of the smallest rectangle around the object seen from above, yaw is its long
+side. Both are computed in the same way from the camera points and from the true surface. Yaw is only
+given for objects at least 1.3 times longer than wide.
+
+| Object | Position (mm) | Yaw (deg) | Height (mm) |
+| --- | --- | --- | --- |
+| bowl | 1.2 / 1.9 | - | 1.5 / 2.7 |
+| can_opener | 5.8 / 18.0 | 4.1 / 19.5 | 0.5 / 1.2 |
+| coffee_jar | 6.0 / 6.9 | - | 1.7 / 2.4 |
+| flashlight | 4.2 / 5.2 | - | 1.3 / 1.9 |
+| green_mug | 2.9 / 8.6 | - | 1.9 / 2.5 |
+| hammer | 8.0 / 13.6 | 0.5 / 8.9 | 1.1 / 2.0 |
+| pill_bottle | 7.8 / 8.8 | - | 1.7 / 2.4 |
+| scissors | 2.5 / 5.0 | 0.3 / 1.0 | 2.5 / 3.1 |
+| screwdriver | 4.3 / 7.3 | 1.5 / 5.5 | 1.2 / 2.3 |
+| tape | 2.6 / 3.6 | - | 3.1 / 3.8 |
+| toy_dinosaur | 4.0 / 10.8 | 0.9 / 2.2 | 3.2 / 3.8 |
+| toy_lion | 5.2 / 10.1 | 1.0 / 8.7 | 0.1 / 2.3 |
+| toy_rhino | 5.5 / 8.6 | 1.4 / 3.7 | 1.4 / 2.2 |
+| toy_truck | 11.6 / 15.1 | 1.8 / 22.9 | 0.7 / 1.2 |
+| yellow_mug | 4.6 / 9.3 | - | 1.7 / 2.6 |
+| **all** | 4.6 / 13.1 | 0.9 / 17.1 | 1.5 / 3.4 |
+
+Large yaw errors come from objects whose outline is not a clear rectangle (can opener, toy truck): a few
+missing points can turn the smallest rectangle. The planner does not use this yaw, it searches the
+gripper angle on the points directly.
+
+### Effect of depth noise
+
+First 50 scenes (289 grasps):
+
+| Noise at 1 m | Success | Position (mm) | Height (mm) |
+| --- | --- | --- | --- |
+| 0 | 284/289 (98.3 %) | 4.6 | 0.1 |
+| 1.5 mm (default) | 283/289 (97.9 %) | 4.8 | 1.5 |
+| 5 mm | 213/289 (73.7 %) | 5.6 | 7.4 |
+| 10 mm | 138/289 (47.8 %) | 6.6 | 16.4 |
+
+Position hardly suffers, because noise averages out over many pixels. The height comes from the highest
+point, which noise always moves up. The gripper then stops too high, or finds no grasp.
+
+Reproduce with `uv run langgrasp benchmark geometry`, and `--scenes 50 --noise 0.005` for the sweep.
+
 ## Perception: from text to the mask of the right object
 
 Same 100 scenes (seeds 0 to 99). Each object is searched with its category and with a description.

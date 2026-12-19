@@ -4,8 +4,8 @@ Language-guided robot grasping in simulation. Given a command such as "pick up t
 simulated Franka Panda arm finds the object with open-vocabulary vision models, locates it in 3D
 from an RGB-D camera and grasps it.
 
-**Status:** early development. Grasping with ground-truth geometry works, and so does finding an
-object in the camera image from text. Connecting the two is next.
+**Status:** early development. Finding an object in the camera image from text works, and so does
+grasping from the depth image. Connecting the two is next.
 
 ## Planned pipeline
 
@@ -36,6 +36,7 @@ Other commands:
 ```
 uv run langgrasp scene --seed 12         # camera image, depth and object masks
 uv run langgrasp benchmark oracle        # 100 scenes, about 7 minutes on 4 cores
+uv run langgrasp benchmark geometry      # the same with camera data instead of ground truth
 ```
 
 Finding objects from text needs the vision models (about 800 MB, downloaded on first use):
@@ -55,6 +56,10 @@ object: [benchmarks/README.md](benchmarks/README.md).
 bound for the full pipeline. An episode succeeds if the object is lifted at least 10 cm and held for
 one second. **577 of 582 grasps succeeded (99.1 %, 95 %
 interval 98.0 to 99.6 %).**
+
+**Grasping from the depth image**, with the true object mask and simulated depth noise: **567 of 582
+(97.4 %, 95.8 to 98.4 %)**. Median errors are 4.6 mm in position, 0.9 degrees in yaw and 1.5 mm in
+height.
 
 **Text to mask.** OWLv2 finds the object and SAM 2.1 outlines it, about 13 s per command on an
 i5-7300HQ.
