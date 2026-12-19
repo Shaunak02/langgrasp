@@ -38,3 +38,8 @@ def test_oracle_benchmark_writes_results(tmp_path: Path) -> None:
     assert result.exit_code == 0, result.output
     data = json.loads(out.read_text())
     assert data["overall"]["episodes"] == len(data["episodes"]) > 0
+
+
+def test_run_needs_exactly_one_target() -> None:
+    assert runner.invoke(app, ["run"]).exit_code == 2
+    assert runner.invoke(app, ["run", "--command", "grab it", "--object", "mug"]).exit_code == 2

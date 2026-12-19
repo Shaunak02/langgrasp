@@ -1,19 +1,27 @@
 """Command line interface."""
 
 import json
+from contextlib import nullcontext
 from pathlib import Path
-from typing import Annotated, Any, Literal
+from typing import TYPE_CHECKING, Annotated, Any, Literal
 
 import typer
 
 from langgrasp import __version__
 from langgrasp.config import (
     DEFAULT_CONFIG_DIR,
+    GraspConfig,
+    ObjectConfig,
     SceneConfig,
     load_grasp_config,
     load_perception_config,
     load_scene_config,
 )
+
+if TYPE_CHECKING:
+    from langgrasp.grasp.planner import Grasp
+    from langgrasp.perception.base import TextSegmenter
+    from langgrasp.sim.scene import Scene
 
 app = typer.Typer(
     help="Language-guided robot grasping in simulation.",
@@ -54,7 +62,7 @@ PerceptionFile = Annotated[
 ]
 
 
-def _load_text_segmenter(config: Path) -> Any:
+def _load_text_segmenter(config: Path) -> "TextSegmenter":
     try:
         from langgrasp.perception.models import load_text_segmenter
     except ImportError as error:
@@ -107,33 +115,76 @@ def perceive(
 
 @app.command()
 def run(
-    target: Annotated[str, typer.Option("--object", help="Object name or category.")],
+    command: Annotated[
+        str | None, typer.Option(help="What to do, for example 'pick up the mug'.")
+    ] = None,
+    target: Annotated[
+        str | None,
+        typer.Option("--object", help="Instead of a command: grasp this object with ground truth."),
+    ] = None,
     seed: Annotated[int, typer.Option("--scene", help="Scene number.")] = 0,
     video: Annotated[Path | None, typer.Option(help="Save a video (needs the viz extra).")] = None,
+    overlay: Annotated[Path | None, typer.Option(help="Save the detected mask as image.")] = None,
+    perception: PerceptionFile = None,
     configs: ConfigDir = DEFAULT_CONFIG_DIR,
 ) -> None:
-    """Grasp one object, using its ground-truth geometry."""
+    """Pick up the object described by a command."""
     from langgrasp.eval.grasping import oracle_grasps
     from langgrasp.grasp.controller import GraspController, Outcome
     from langgrasp.sim.scene import build_scene
     from langgrasp.sim.video import record
 
+    if (command is None) == (target is None):
+        raise typer.BadParameter("give either --command or --object")
     grasp_config = load_grasp_config(configs / "grasp.yaml")
     generated = build_scene(seed, load_scene_config(configs / "scene.yaml"))
-    try:
-        obj = generated.find(target)
-    except KeyError:
-        names = ", ".join(o.name for o in generated.objects)
-        raise typer.BadParameter(f"scene {seed} contains: {names}", param_hint="--object") from None
-    grasps = oracle_grasps(generated, obj, grasp_config)
-    controller = GraspController(grasp_config)
-    if video is None:
-        outcome = controller.execute(generated, obj, grasps)
+    if command is not None:
+        model = _load_text_segmenter(perception or configs / "perception.yaml")
+        obj, grasps = _perceive_and_plan(model, generated, command, grasp_config, overlay)
     else:
-        with record(generated, video) as on_step:
-            outcome = controller.execute(generated, obj, grasps, on_step)
+        try:
+            obj = generated.find(str(target))
+        except KeyError:
+            names = ", ".join(o.name for o in generated.objects)
+            message = f"scene {seed} contains: {names}"
+            raise typer.BadParameter(message, param_hint="--object") from None
+        grasps = oracle_grasps(generated, obj, grasp_config)
+
+    controller = GraspController(grasp_config)
+    with record(generated, video) if video else nullcontext() as on_step:
+        outcome = controller.execute(generated, obj, grasps, on_step)
     typer.echo(f"{obj.name}: {outcome}")
     raise typer.Exit(code=0 if outcome == Outcome.SUCCESS else 1)
+
+
+def _perceive_and_plan(
+    model: "TextSegmenter",
+    scene: "Scene",
+    command: str,
+    grasp_config: GraspConfig,
+    overlay: Path | None,
+) -> "tuple[ObjectConfig, list[Grasp]]":
+    from langgrasp.eval.perception import match_object
+    from langgrasp.language.command import parse_command
+    from langgrasp.perception.draw import save_overlay
+    from langgrasp.pipeline import grasps_from_camera
+    from langgrasp.sim.camera import observe, workspace_region
+
+    prompt = parse_command(command)
+    observation, truth = observe(scene)
+    segment = model.find(observation.rgb, [prompt], workspace_region(scene))[0]
+    if segment is None:
+        typer.echo(f"no {prompt!r} found")
+        raise typer.Exit(code=1)
+    if overlay:
+        save_overlay(observation.rgb, segment, prompt, overlay)
+    # Ground truth is used only here, to know which object has to be lifted for a success.
+    selected = match_object(segment.mask, truth)
+    if selected is None:
+        typer.echo(f"{prompt!r} was located on the background")
+        raise typer.Exit(code=1)
+    typer.echo(f"{prompt!r} -> {selected} (score {segment.detection.score:.2f})")
+    return scene.find(selected), grasps_from_camera(observation, segment.mask, grasp_config)
 
 
 @benchmark_app.command("oracle")
@@ -222,6 +273,39 @@ def benchmark_perception(
     _write_json(to_json(queries, seeds, config, latency), out)
     typer.echo(format_table(queries, config.detector.threshold))
     typer.echo(f"one prompt: {latency}")
+
+
+@benchmark_app.command("pipeline")
+def benchmark_pipeline(
+    scenes: Scenes = 100,
+    first_seed: FirstSeed = 0,
+    out: ResultFile = Path("outputs/pipeline.json"),
+    workers: Annotated[int, typer.Option(min=1, help="Processes for the grasps.")] = 2,
+    perception: PerceptionFile = None,
+    configs: ConfigDir = DEFAULT_CONFIG_DIR,
+) -> None:
+    """Run the full pipeline with two commands per object and trace every failure."""
+    from langgrasp.eval.pipeline import format_table, run_pipeline, to_json
+
+    path = perception or configs / "perception.yaml"
+    perception_config = load_perception_config(path)
+    scene_config = load_scene_config(configs / "scene.yaml")
+    grasp_config = load_grasp_config(configs / "grasp.yaml")
+    model = _load_text_segmenter(path)
+    seeds = range(first_seed, first_seed + scenes)
+    episodes = []
+    with typer.progressbar(
+        run_pipeline(model, seeds, scene_config, grasp_config, workers),
+        length=scenes,
+        label="scenes",
+    ) as results:
+        for scene_episodes in results:
+            episodes += scene_episodes
+            # Saved after every scene, so that an interrupted run is not lost.
+            _write_json(
+                to_json(episodes, seeds, scene_config, grasp_config, perception_config), out
+            )
+    typer.echo(format_table(episodes))
 
 
 def _write_json(result: dict[str, Any], path: Path) -> None:

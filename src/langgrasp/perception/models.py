@@ -11,12 +11,16 @@ from transformers import (
     Sam2Model,
     Sam2Processor,
 )
+from transformers.utils import logging
 
 from langgrasp.config import PerceptionConfig
 from langgrasp.perception.base import Detection, Detector, Image, Mask, TextSegmenter
 
 MIN_SCORE = 0.01  # only removes the long tail, the real threshold is applied later
 MAX_DETECTIONS = 20
+
+logging.set_verbosity_error()
+logging.disable_progress_bar()
 
 
 def _device() -> str:
