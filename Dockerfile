@@ -13,14 +13,16 @@ ENV MUJOCO_GL=egl \
     UV_PYTHON_DOWNLOADS=never
 
 WORKDIR /app
+# For the vision and language models: --build-arg EXTRAS="--extra perception --extra viz"
+ARG EXTRAS=""
 COPY pyproject.toml uv.lock ./
-RUN uv sync --locked --no-dev --no-install-project
+RUN uv sync --locked --no-dev --no-install-project $EXTRAS
 
 COPY README.md LICENSE ./
 COPY src ./src
 COPY configs ./configs
 COPY assets/download.py ./assets/
-RUN uv sync --locked --no-dev
+RUN uv sync --locked --no-dev $EXTRAS
 
 # The models are not part of the image: mount a folder or run assets/download.py in the container.
 ENV PATH="/app/.venv/bin:$PATH"

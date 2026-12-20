@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "langgrasp"
-version = "0.0.1"
+version = "0.1.0"
 description = "Language-guided robot grasping in simulation: open-vocabulary vision, RGB-D geometry and a Franka arm in MuJoCo"
 readme = "README.md"
 license = "MIT"
@@ -27,7 +27,7 @@ dependencies = [
 
 [project.optional-dependencies]
 perception = ["torch>=2.16", "torchvision>=0.29", "transformers>=5.27"]
-viz = ["imageio-ffmpeg>=0.6", "rerun-sdk>=0.47"]
+viz = ["imageio-ffmpeg>=0.6"]
 
 [project.scripts]
 langgrasp = "langgrasp.cli:app"

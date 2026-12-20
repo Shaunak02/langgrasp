@@ -158,3 +158,12 @@ Non-obvious choices and the reasons for them, newest last.
   objects standing on the table. No setting was changed, so the difference shows the effect of clutter.
 - **Results are also listed per phrase.** With 28 phrases and a deterministic model, a few bad answers decide
   the total. Phrases with bad answers stayed in and the instruction was not changed afterwards.
+
+## 2026-12-20 (M6: release 0.1)
+
+- **The README shows failures next to successes.** All four clips are episodes from the benchmark scenes,
+  one for each typical case.
+- **The default Docker image has no vision models.** It is enough for the simulation and the tests and stays
+  small. A build argument adds PyTorch and the model libraries. Model weights and meshes are never part
+  of the image, partly because of their licences.
+- **`rerun-sdk` was removed.** It was planned for visualisation, but the videos were sufficient.

@@ -75,6 +75,11 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - run: docker run --rm langgrasp:ci --version
+      - name: Build with the vision and language models
+        run: |
+          docker buildx build --load -t langgrasp:full --build-arg EXTRAS="--extra perception --extra viz" .
+          docker run --rm --entrypoint python langgrasp:full -c \
+            "import imageio_ffmpeg, langgrasp.language.models, langgrasp.perception.models"
       - name: Render in the image
         run: |
           docker run --rm --entrypoint sh -v "$PWD/tests:/app/tests:ro" \

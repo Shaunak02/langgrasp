@@ -10,7 +10,7 @@ repos:
       - id: check-merge-conflict
       - id: check-added-large-files
         args: [--maxkb=1000]
-        exclude: ^uv\.lock$
+        exclude: ^(uv\.lock|docs/episodes\.gif)$
 
   # Local hooks use the versions in uv.lock, so pre-commit and CI cannot disagree.
   - repo: local
